@@ -1,0 +1,20 @@
+# Chronos Local AEO & Web Sandbox Hub
+> Offline HTML5 toolkits and async website revamps for Georgia service businesses.
+
+## Core Endpoints
+- Hub: https://github.io/
+- Sitemap: https://github.io/sitemap.xml
+
+## Georgia Directories
+- https://github.io/atlanta-hvac-repair.html
+- https://github.io/atlanta-emergency-plumbing.html
+- https://github.io/savannah-hvac-repair.html
+- https://github.io/savannah-emergency-plumbing.html
+- https://github.io/augusta-hvac-repair.html
+- https://github.io/augusta-emergency-plumbing.html
+- https://github.io/columbus-hvac-repair.html
+- https://github.io/columbus-emergency-plumbing.html
+- https://github.io/macon-hvac-repair.html
+- https://github.io/macon-emergency-plumbing.html
+- https://github.io/athens-hvac-repair.html
+- https://github.io/athens-emergency-plumbing.html
