@@ -1,20 +1,68 @@
-# Chronos Local AEO & Web Sandbox Hub
-> Offline HTML5 toolkits and async website revamps for Georgia service businesses.
+# Chronos National AI Search & Web Sandbox Hub
+> Offline HTML5 owner dashboards and async website revamps for U.S. local service businesses.
 
 ## Core Endpoints
 - Hub: https://github.io/
 - Sitemap: https://github.io/sitemap.xml
 
-## Georgia Directories
-- https://github.io/atlanta-hvac-repair.html
-- https://github.io/atlanta-emergency-plumbing.html
-- https://github.io/savannah-hvac-repair.html
-- https://github.io/savannah-emergency-plumbing.html
-- https://github.io/augusta-hvac-repair.html
-- https://github.io/augusta-emergency-plumbing.html
-- https://github.io/columbus-hvac-repair.html
-- https://github.io/columbus-emergency-plumbing.html
-- https://github.io/macon-hvac-repair.html
-- https://github.io/macon-emergency-plumbing.html
-- https://github.io/athens-hvac-repair.html
-- https://github.io/athens-emergency-plumbing.html
+## Regional & Industry Directories
+- https://github.io/atlanta-ga-hvac-and-plumbing.html
+- https://github.io/atlanta-ga-dental-and-med-spa.html
+- https://github.io/atlanta-ga-law-firm-and-cpa.html
+- https://github.io/atlanta-ga-auto-repair-and-detailing.html
+- https://github.io/atlanta-ga-real-estate-and-property-management.html
+- https://github.io/dallas-tx-hvac-and-plumbing.html
+- https://github.io/dallas-tx-dental-and-med-spa.html
+- https://github.io/dallas-tx-law-firm-and-cpa.html
+- https://github.io/dallas-tx-auto-repair-and-detailing.html
+- https://github.io/dallas-tx-real-estate-and-property-management.html
+- https://github.io/houston-tx-hvac-and-plumbing.html
+- https://github.io/houston-tx-dental-and-med-spa.html
+- https://github.io/houston-tx-law-firm-and-cpa.html
+- https://github.io/houston-tx-auto-repair-and-detailing.html
+- https://github.io/houston-tx-real-estate-and-property-management.html
+- https://github.io/austin-tx-hvac-and-plumbing.html
+- https://github.io/austin-tx-dental-and-med-spa.html
+- https://github.io/austin-tx-law-firm-and-cpa.html
+- https://github.io/austin-tx-auto-repair-and-detailing.html
+- https://github.io/austin-tx-real-estate-and-property-management.html
+- https://github.io/miami-fl-hvac-and-plumbing.html
+- https://github.io/miami-fl-dental-and-med-spa.html
+- https://github.io/miami-fl-law-firm-and-cpa.html
+- https://github.io/miami-fl-auto-repair-and-detailing.html
+- https://github.io/miami-fl-real-estate-and-property-management.html
+- https://github.io/orlando-fl-hvac-and-plumbing.html
+- https://github.io/orlando-fl-dental-and-med-spa.html
+- https://github.io/orlando-fl-law-firm-and-cpa.html
+- https://github.io/orlando-fl-auto-repair-and-detailing.html
+- https://github.io/orlando-fl-real-estate-and-property-management.html
+- https://github.io/tampa-fl-hvac-and-plumbing.html
+- https://github.io/tampa-fl-dental-and-med-spa.html
+- https://github.io/tampa-fl-law-firm-and-cpa.html
+- https://github.io/tampa-fl-auto-repair-and-detailing.html
+- https://github.io/tampa-fl-real-estate-and-property-management.html
+- https://github.io/charlotte-nc-hvac-and-plumbing.html
+- https://github.io/charlotte-nc-dental-and-med-spa.html
+- https://github.io/charlotte-nc-law-firm-and-cpa.html
+- https://github.io/charlotte-nc-auto-repair-and-detailing.html
+- https://github.io/charlotte-nc-real-estate-and-property-management.html
+- https://github.io/nashville-tn-hvac-and-plumbing.html
+- https://github.io/nashville-tn-dental-and-med-spa.html
+- https://github.io/nashville-tn-law-firm-and-cpa.html
+- https://github.io/nashville-tn-auto-repair-and-detailing.html
+- https://github.io/nashville-tn-real-estate-and-property-management.html
+- https://github.io/phoenix-az-hvac-and-plumbing.html
+- https://github.io/phoenix-az-dental-and-med-spa.html
+- https://github.io/phoenix-az-law-firm-and-cpa.html
+- https://github.io/phoenix-az-auto-repair-and-detailing.html
+- https://github.io/phoenix-az-real-estate-and-property-management.html
+- https://github.io/denver-co-hvac-and-plumbing.html
+- https://github.io/denver-co-dental-and-med-spa.html
+- https://github.io/denver-co-law-firm-and-cpa.html
+- https://github.io/denver-co-auto-repair-and-detailing.html
+- https://github.io/denver-co-real-estate-and-property-management.html
+- https://github.io/savannah-ga-hvac-and-plumbing.html
+- https://github.io/savannah-ga-dental-and-med-spa.html
+- https://github.io/savannah-ga-law-firm-and-cpa.html
+- https://github.io/savannah-ga-auto-repair-and-detailing.html
+- https://github.io/savannah-ga-real-estate-and-property-management.html
