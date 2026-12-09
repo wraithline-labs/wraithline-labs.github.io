@@ -16,4 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://kjsguitars-ctrl.github.io/sitemap.xml
+Sitemap: https://wraithline-labs.github.io/sitemap.xml
