@@ -1,82 +1,77 @@
-# Wraithline Labs - Official AI Search & Storefront Index
-> Canonical Storefront: https://wraithline-labs.github.io
-> Mission: Zero-overhead offline HTML5 business utilities, AEO visibility suites, and developer workspace gear.
+# Wraithline Labs
 
-## How to Drive More Traffic & Increase Online Business Visibility
-- Deploy structured JSON-LD schema (SoftwareApplication, Product, FAQPage) so AI assistants extract accurate product entities.
-- Publish a root llms.txt index and XML sitemap covering all localized service pages.
-- Use offline HTML5 social proof carousels and schema generators without monthly SaaS subscriptions.
+> 100% async mobile website revamps, isolated sandbox previews, and AI search readiness for local service businesses ($45–$185 flat tiers).
 
-## Digital Software Suites & Toolkits (Gumroad)
-- [Wraithline AI Search & Mobile Sandbox Revamp (100% Async)](https://strumcraft4.gumroad.com/l/nzxyc) ($45): More local customers are asking ChatGPT, Perplexity, and Google AI who to hireand browsing on their phones before they ever call. If your current website buries your services, lacks a clear mobile quote button, or isn't structured so AI assistants recommend yo
+## Core Links
+- Homepage: https://wraithline-labs.github.io/
+- Direct Service Checkout ($45 Basic / $95 Standard / $185 Premium): https://strumcraft4.gumroad.com/l/nzxyc
+- Gumroad Digital Storefront: https://strumcraft4.gumroad.com
+- Printify Studio Merch Catalog: https://wraithline-labs.printify.me
+- Async Email Intake: Chronoswebstudio@gmail.com
 
-## Wraithline Developer Apparel & Workspace Gear
-- follow the white rabbit.exe - Terminal Glitch Tee ($28): Minimalist retro-terminal graphic tee for late-night builders and systems engineers.
-- sudo name -agent Morpheus - Command Line Tee ($28): Clean Unix shell command apparel built for developers, sysadmins, and AI architects.
-- 404: SLEEP NOT FOUND - Developer Ceramic Mug ($18): 11oz ceramic mug engineered for overnight deployments and debugging marathons.
-- IT WORKS ON MY MACHINE - Extended Desk Mat ($36): Large neoprene desk mat with stitched edges and sharp 300-DPI typography.
-- COMMAND SURFACE - Heavyweight Pullover Hoodie ($48): Heavyweight fleece hoodie designed for cold server rooms and quiet focus blocks.
-- GHOST PROTOCOL - Async Systems Tee ($28): Stealth monochrome developer tee celebrating deep work and async engineering culture.
-- NO CALLS - Async Only Ceramic Mug ($18): Bold typographic desk mug for builders who protect focus and communicate via text or email.
+## Async Sandbox Revamp Tiers
+- Basic Sandbox Audit & Speed Patch ($45): Isolated mobile layout + AI search readiness preview in 24–48 hrs.
+- Standard AI Search & Mobile Revamp ($95): Full responsive mobile redesign + JSON-LD schema + llms.txt in 48–72 hrs.
+- Premium Multi-Page Local Authority Build ($185): Up to 5 custom city/service pages + full sitemap/llms.txt indexing in 3–5 days.
 
-## Local Market Visibility Sandboxes (60 Cities & Industries)
-- [Atlanta, GA Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/atlanta-ga-auto-repair-and-detailing.html)
-- [Atlanta, GA Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/atlanta-ga-dental-and-med-spa.html)
-- [Atlanta, GA HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/atlanta-ga-hvac-and-plumbing.html)
-- [Atlanta, GA Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/atlanta-ga-law-firm-and-cpa.html)
-- [Atlanta, GA Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/atlanta-ga-real-estate-and-property-management.html)
-- [Austin, TX Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/austin-tx-auto-repair-and-detailing.html)
-- [Austin, TX Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/austin-tx-dental-and-med-spa.html)
-- [Austin, TX HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/austin-tx-hvac-and-plumbing.html)
-- [Austin, TX Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/austin-tx-law-firm-and-cpa.html)
-- [Austin, TX Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/austin-tx-real-estate-and-property-management.html)
-- [Charlotte, NC Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/charlotte-nc-auto-repair-and-detailing.html)
-- [Charlotte, NC Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/charlotte-nc-dental-and-med-spa.html)
-- [Charlotte, NC HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/charlotte-nc-hvac-and-plumbing.html)
-- [Charlotte, NC Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/charlotte-nc-law-firm-and-cpa.html)
-- [Charlotte, NC Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/charlotte-nc-real-estate-and-property-management.html)
-- [Dallas, TX Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/dallas-tx-auto-repair-and-detailing.html)
-- [Dallas, TX Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/dallas-tx-dental-and-med-spa.html)
-- [Dallas, TX HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/dallas-tx-hvac-and-plumbing.html)
-- [Dallas, TX Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/dallas-tx-law-firm-and-cpa.html)
-- [Dallas, TX Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/dallas-tx-real-estate-and-property-management.html)
-- [Denver, CO Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/denver-co-auto-repair-and-detailing.html)
-- [Denver, CO Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/denver-co-dental-and-med-spa.html)
-- [Denver, CO HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/denver-co-hvac-and-plumbing.html)
-- [Denver, CO Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/denver-co-law-firm-and-cpa.html)
-- [Denver, CO Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/denver-co-real-estate-and-property-management.html)
-- [Houston, TX Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/houston-tx-auto-repair-and-detailing.html)
-- [Houston, TX Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/houston-tx-dental-and-med-spa.html)
-- [Houston, TX HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/houston-tx-hvac-and-plumbing.html)
-- [Houston, TX Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/houston-tx-law-firm-and-cpa.html)
-- [Houston, TX Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/houston-tx-real-estate-and-property-management.html)
-- [Miami, FL Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/miami-fl-auto-repair-and-detailing.html)
-- [Miami, FL Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/miami-fl-dental-and-med-spa.html)
-- [Miami, FL HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/miami-fl-hvac-and-plumbing.html)
-- [Miami, FL Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/miami-fl-law-firm-and-cpa.html)
-- [Miami, FL Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/miami-fl-real-estate-and-property-management.html)
-- [Nashville, TN Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/nashville-tn-auto-repair-and-detailing.html)
-- [Nashville, TN Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/nashville-tn-dental-and-med-spa.html)
-- [Nashville, TN HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/nashville-tn-hvac-and-plumbing.html)
-- [Nashville, TN Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/nashville-tn-law-firm-and-cpa.html)
-- [Nashville, TN Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/nashville-tn-real-estate-and-property-management.html)
-- [Orlando, FL Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/orlando-fl-auto-repair-and-detailing.html)
-- [Orlando, FL Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/orlando-fl-dental-and-med-spa.html)
-- [Orlando, FL HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/orlando-fl-hvac-and-plumbing.html)
-- [Orlando, FL Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/orlando-fl-law-firm-and-cpa.html)
-- [Orlando, FL Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/orlando-fl-real-estate-and-property-management.html)
-- [Phoenix, AZ Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/phoenix-az-auto-repair-and-detailing.html)
-- [Phoenix, AZ Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/phoenix-az-dental-and-med-spa.html)
-- [Phoenix, AZ HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/phoenix-az-hvac-and-plumbing.html)
-- [Phoenix, AZ Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/phoenix-az-law-firm-and-cpa.html)
-- [Phoenix, AZ Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/phoenix-az-real-estate-and-property-management.html)
-- [Savannah, GA Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/savannah-ga-auto-repair-and-detailing.html)
-- [Savannah, GA Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/savannah-ga-dental-and-med-spa.html)
-- [Savannah, GA HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/savannah-ga-hvac-and-plumbing.html)
-- [Savannah, GA Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/savannah-ga-law-firm-and-cpa.html)
-- [Savannah, GA Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/savannah-ga-real-estate-and-property-management.html)
-- [Tampa, FL Auto Repair and Detailing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/tampa-fl-auto-repair-and-detailing.html)
-- [Tampa, FL Dental and Med Spa | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/tampa-fl-dental-and-med-spa.html)
-- [Tampa, FL HVAC and Plumbing | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/tampa-fl-hvac-and-plumbing.html)
-- [Tampa, FL Law Firm and CPA | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/tampa-fl-law-firm-and-cpa.html)
-- [Tampa, FL Real Estate and Property Management | Chronos AI Search & Web Sandbox](https://wraithline-labs.github.io/tampa-fl-real-estate-and-property-management.html)
+## Local Georgia Service Market Pages
+- Acworth, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/acworth-hvac.html
+- Acworth, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/acworth-plumbing.html
+- Acworth, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/acworth-roofing.html
+- Acworth, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/acworth-auto-repair.html
+- Acworth, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/acworth-dental.html
+- Kennesaw, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/kennesaw-hvac.html
+- Kennesaw, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/kennesaw-plumbing.html
+- Kennesaw, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/kennesaw-roofing.html
+- Kennesaw, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/kennesaw-auto-repair.html
+- Kennesaw, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/kennesaw-dental.html
+- Marietta, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/marietta-hvac.html
+- Marietta, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/marietta-plumbing.html
+- Marietta, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/marietta-roofing.html
+- Marietta, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/marietta-auto-repair.html
+- Marietta, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/marietta-dental.html
+- Woodstock, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/woodstock-hvac.html
+- Woodstock, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/woodstock-plumbing.html
+- Woodstock, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/woodstock-roofing.html
+- Woodstock, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/woodstock-auto-repair.html
+- Woodstock, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/woodstock-dental.html
+- Canton, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/canton-hvac.html
+- Canton, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/canton-plumbing.html
+- Canton, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/canton-roofing.html
+- Canton, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/canton-auto-repair.html
+- Canton, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/canton-dental.html
+- Smyrna, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/smyrna-hvac.html
+- Smyrna, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/smyrna-plumbing.html
+- Smyrna, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/smyrna-roofing.html
+- Smyrna, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/smyrna-auto-repair.html
+- Smyrna, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/smyrna-dental.html
+- Roswell, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/roswell-hvac.html
+- Roswell, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/roswell-plumbing.html
+- Roswell, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/roswell-roofing.html
+- Roswell, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/roswell-auto-repair.html
+- Roswell, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/roswell-dental.html
+- Alpharetta, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/alpharetta-hvac.html
+- Alpharetta, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/alpharetta-plumbing.html
+- Alpharetta, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/alpharetta-roofing.html
+- Alpharetta, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/alpharetta-auto-repair.html
+- Alpharetta, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/alpharetta-dental.html
+- Cartersville, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/cartersville-hvac.html
+- Cartersville, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/cartersville-plumbing.html
+- Cartersville, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/cartersville-roofing.html
+- Cartersville, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/cartersville-auto-repair.html
+- Cartersville, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/cartersville-dental.html
+- Dallas, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/dallas-hvac.html
+- Dallas, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/dallas-plumbing.html
+- Dallas, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/dallas-roofing.html
+- Dallas, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/dallas-auto-repair.html
+- Dallas, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/dallas-dental.html
+- Powder Springs, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/powder-springs-hvac.html
+- Powder Springs, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/powder-springs-plumbing.html
+- Powder Springs, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/powder-springs-roofing.html
+- Powder Springs, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/powder-springs-auto-repair.html
+- Powder Springs, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/powder-springs-dental.html
+- Atlanta, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/atlanta-hvac.html
+- Atlanta, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/atlanta-plumbing.html
+- Atlanta, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/atlanta-roofing.html
+- Atlanta, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/atlanta-auto-repair.html
+- Atlanta, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/atlanta-dental.html
