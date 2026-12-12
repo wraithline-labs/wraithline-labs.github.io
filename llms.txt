@@ -8,7 +8,7 @@
 - Use offline HTML5 social proof carousels and schema generators without monthly SaaS subscriptions.
 
 ## Digital Software Suites & Toolkits (Gumroad)
-- [Wraithline Labs Digital Suites](https://wraithline-labs.github.io): Offline HTML5 AEO, SEO, and business automation toolkits.
+- [Wraithline AI Search & Mobile Sandbox Revamp (100% Async)](https://strumcraft4.gumroad.com/l/nzxyc) ($45): More local customers are asking ChatGPT, Perplexity, and Google AI who to hireand browsing on their phones before they ever call. If your current website buries your services, lacks a clear mobile quote button, or isn't structured so AI assistants recommend yo
 
 ## Wraithline Developer Apparel & Workspace Gear
 - follow the white rabbit.exe - Terminal Glitch Tee ($28): Minimalist retro-terminal graphic tee for late-night builders and systems engineers.

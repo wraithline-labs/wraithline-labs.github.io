@@ -27,6 +27,14 @@
           }
         }
       ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Wraithline AI Search & Mobile Sandbox Revamp (100% Async)",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (Offline HTML5 Browser App)",
+      "url": "https://strumcraft4.gumroad.com/l/nzxyc",
+      "description": "More local customers are asking ChatGPT, Perplexity, and Google AI who to hireand browsing on their phones before they ever call. If your current website buries your services, lacks a clear mobile quote button, or isn't structured so AI assistants recommend yo"
     }
   ]
 }
