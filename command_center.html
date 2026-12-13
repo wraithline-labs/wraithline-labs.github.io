@@ -1,540 +1,606 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src data: blob:; font-src data:;">
-<title>Chronos Command Center — Market Intel & Approval Board</title>
-<style>
-  :root {
-    --bg: #070b12;
-    --panel: #0f1724;
-    --panel-alt: #141f30;
-    --border: #1e2d45;
-    --accent: #38bdf8;
-    --green: #10b981;
-    --red: #ef4444;
-    --amber: #f59e0b;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding: 20px;
-  }
-  .wrap { max-width: 1240px; margin: 0 auto; }
-  header {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
-  }
-  header h1 { font-size: 1.35rem; color: var(--accent); letter-spacing: 0.4px; }
-  .sub { font-size: 0.84rem; color: var(--muted); }
-  .stats { display: flex; flex-wrap: wrap; gap: 10px; }
-  .stat-pill {
-    background: var(--panel-alt);
-    border: 1px solid var(--border);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-  }
-  .sync-bar {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 20px;
-    margin-bottom: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .sync-inputs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    flex: 1;
-  }
-  .sync-inputs input {
-    background: var(--panel-alt);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.84rem;
-    min-width: 220px;
-  }
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  button {
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
-    padding: 9px 15px;
-    font-weight: 700;
-    font-size: 0.84rem;
-    transition: opacity 0.15s;
-  }
-  button:hover { opacity: 0.9; }
-  .btn-filter { background: var(--panel); color: var(--muted); border: 1px solid var(--border); }
-  .btn-filter.active { background: rgba(56, 189, 248, 0.14); color: var(--accent); border-color: var(--accent); }
-  .btn-approve { background: var(--green); color: #041019; }
-  .btn-reject { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid var(--red); }
-  .btn-copy { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); }
-  .btn-export { background: var(--accent); color: #041019; }
-  .btn-dispatch { background: #a855f7; color: #fff; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 18px;
-  }
-  .card.approved { border-left: 5px solid var(--green); }
-  .card.built { border-left: 5px solid var(--accent); opacity: 0.8; }
-  .card.rejected { border-left: 5px solid var(--red); opacity: 0.6; }
-  .card.pending { border-left: 5px solid var(--amber); }
-  .card-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 14px;
-    margin-bottom: 14px;
-  }
-  .badge {
-    display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.14);
-    color: var(--accent);
-    margin-right: 6px;
-  }
-  .price-tag {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--green);
-  }
-  .cols {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
-  .box {
-    background: var(--panel-alt);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px;
-  }
-  .box h3 {
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-    color: var(--accent);
-  }
-  .box.comp h3 { color: #fca5a5; }
-  .box p, .box li { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 6px; }
-  .box ul { padding-left: 18px; }
-  .pitch-box {
-    margin-top: 14px;
-    background: #060a10;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-  }
-  .pitch-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; font-weight: 700; }
-  textarea.proof-edit {
-    width: 100%;
-    background: transparent;
-    border: 1px dashed #2d405e;
-    border-radius: 6px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.9rem;
-    padding: 8px;
-    resize: vertical;
-    min-height: 68px;
-  }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: var(--green);
-    color: #041019;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 800;
-    display: none;
-    z-index: 999;
-  }
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:;">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./chronos_manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./chronos_icon_192.png" />
+  <link rel="apple-touch-icon" href="./chronos_icon_192.png" />
+  <title>Chronos HQ — Wraithline Command Center</title>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --panel: #111827;
+      --panel-alt: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-top {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #052e16;
+      border-color: var(--green);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: var(--red);
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .badge-green {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+    }
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 4px 0;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .ledger-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+  </style>
 </head>
 <body>
-<div id="chronos-quickstart" style="background:#0f172a;border:1px solid #38bdf8;border-radius:10px;padding:16px 20px;margin:0 auto 20px auto;max-width:960px;font-family:system-ui,-apple-system,sans-serif;color:#f8fafc;line-height:1.5;">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-<strong style="color:#38bdf8;font-size:15px;letter-spacing:0.3px;">QUICK START — ZERO SETUP REQUIRED</strong>
-<span style="font-size:12px;color:#94a3b8;">100% Offline • No Logins • Private</span>
-</div>
-<ul style="margin:0;padding-left:20px;font-size:14px;color:#e2e8f0;">
-<li><strong>1. Enter Your Details:</strong> Fill in your business or project fields below—everything saves automatically in your browser.</li>
-<li><strong>2. Generate &amp; Preview:</strong> Click the action button to build your ready-to-use file or live preview instantly.</li>
-<li><strong>3. Export or Share:</strong> Download your finished output in one click—no subscriptions, accounts, or technical setup needed.</li>
-</ul>
-</div>
-
-<div class="wrap">
   <header>
-    <div>
-      <h1>CHRONOS COMMAND CENTER — AUTONOMOUS MARKET INTEL</h1>
-      <div class="sub">Cross-Niche Demand Discovery • Competitor Playbook Teardowns • One-Click Auto-Build Sync</div>
+    <div class="header-top">
+      <div class="brand">
+        <img src="./chronos_icon_192.png" alt="Chronos HQ" />
+        <div>
+          <h1>Chronos HQ — Wraithline Command Center</h1>
+          <p id="syncTimestamp">100% Async | $0 Overhead | Loading sync state...</p>
+        </div>
+      </div>
+      <div class="quick-links">
+        <a class="btn btn-primary" href="https://strumcraft4.gumroad.com/l/nzxyc" target="_blank" rel="noopener">Revamp Checkout</a>
+        <a class="btn" href="https://strumcraft4.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+        <a class="btn" href="https://wraithline-labs.printify.me" target="_blank" rel="noopener">Printify</a>
+        <a class="btn" href="https://wraithline-labs.github.io/" target="_blank" rel="noopener">Storefront</a>
+        <a class="btn btn-green" href="https://github.com/wraithline-labs/Chronos-cloud-factory/actions" target="_blank" rel="noopener">GitHub Actions</a>
+      </div>
     </div>
-    <div class="stats" id="statsBar"></div>
   </header>
 
-  <div class="sync-bar">
-    <div class="sync-inputs">
-      <strong style="font-size:0.84rem;color:var(--accent);">Auto-Queue Sync:</strong>
-      <input id="ghRepoInput" type="text" value="wraithline-labs/Chronos-cloud-factory" placeholder="owner/repo">
-      <input id="ghPatInput" type="password" placeholder="GitHub Token (stored only in your browser)">
+  <main class="container">
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Pending Queue</div>
+        <div class="kpi-val" id="kpiPending">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Approved Offers</div>
+        <div class="kpi-val" id="kpiApproved">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Catalog Drops</div>
+        <div class="kpi-val" id="kpiHistory">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Net Profit ($0 Overhead)</div>
+        <div class="kpi-val" id="kpiProfit">$0.00</div>
+      </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn-export" id="pushQueueBtn">Push Approved to GitHub</button>
-      <button class="btn-dispatch" id="pushAndBuildBtn">Push &amp; Build Now</button>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="approvals">Approval Queue & Intel</button>
+      <button class="tab-btn" data-tab="ledger">Inventory & Profit Ledger</button>
+      <button class="tab-btn" data-tab="signals">Live Market Signals</button>
     </div>
-  </div>
 
-  <div class="toolbar">
-    <div class="filters">
-      <button class="btn-filter active" data-filter="all">All Findings</button>
-      <button class="btn-filter" data-filter="pending">Pending Review</button>
-      <button class="btn-filter" data-filter="approved">Approved Queue</button>
-      <button class="btn-filter" data-filter="built">Built</button>
-      <button class="btn-filter" data-filter="rejected">Rejected</button>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <button class="btn-copy" id="copyApprovedBtn">Copy Approved Briefs</button>
-      <button class="btn-copy" id="exportApprovedBtn">Download JSON Backup</button>
-    </div>
-  </div>
+    <section id="tab-approvals" class="tab-panel active">
+      <div class="card" style="margin-bottom: 16px;">
+        <h3>Offer Approval Pipeline</h3>
+        <p class="meta">Approve high-margin offers locally, export <code>approved_catalog.json</code>, or dispatch straight to Gumroad/Printify.</p>
+        <div class="card-actions">
+          <button class="btn btn-primary" id="exportApprovedBtn">Download approved_catalog.json</button>
+          <button class="btn" id="resetQueueBtn">Reset Local Overrides</button>
+        </div>
+      </div>
+      <div class="grid" id="offersGrid"></div>
+    </section>
 
-  <div id="feed"></div>
-</div>
-<div class="toast" id="toast">Saved!</div>
+    <section id="tab-ledger" class="tab-panel">
+      <div class="card" style="margin-bottom: 16px;">
+        <h3>Add Sale / Inventory Entry</h3>
+        <div class="ledger-form">
+          <input type="text" id="entryItem" placeholder="Offer or SKU (e.g., Standard Revamp)" />
+          <select id="entryChannel">
+            <option value="Gumroad Service">Gumroad Service ($45/$95/$185)</option>
+            <option value="No-Touch Care">No-Touch Care ($29-$79/mo)</option>
+            <option value="Gumroad Digital">Gumroad Digital Drop</option>
+            <option value="Printify Merch">Printify Merch</option>
+          </select>
+          <input type="number" id="entryGross" step="0.01" placeholder="Gross ($)" />
+          <input type="number" id="entryFees" step="0.01" placeholder="Platform Fees ($)" />
+          <button class="btn btn-green" id="addLedgerBtn">Log Entry</button>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-primary" id="exportCsvBtn">Export Ledger CSV</button>
+          <button class="btn btn-danger" id="clearLedgerBtn">Clear Ledger</button>
+        </div>
+      </div>
+      <div class="card" style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Offer / SKU</th>
+              <th>Channel</th>
+              <th>Gross</th>
+              <th>Fees</th>
+              <th>Net Profit</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
 
-<script>
-const RAW_ITEMS = [{"id": "INTEL_20261213_1239_1", "created_utc": "2026-12-13 12:39 UTC", "status": "pending", "model_used": "Groq:openai/gpt-oss-120b", "category": "Web App", "market_niche": "Indie tabletop RPG Game Masters who need quick, balanced combat encounters on the fly", "demand_signals": "Reddit r/DnD and r/Pathfinder see >10k weekly posts asking for instant encounter generators; Google Trends shows 3.2k monthly searches for 'random encounter generator' and creators report paying $15‑$30 for PDF tables.", "competitor_archetype": "Gumroad seller offering static PDF encounter tables", "competitor_price": "$19 one-time download", "competitor_lead_playbook": "1. SEO‑optimized blog post about 'how to create balanced encounters' → embed Gumroad button. 2. Share link in r/DnD, r/Pathfinder, and Discord servers. 3. Offer 10‑minute free sample PDF in exchange for email, then upsell the full pack.", "competitor_weaknesses": ["Static PDFs cannot be tweaked instantly", "No automatic difficulty scaling", "No offline‑first web UI; users must edit manually"], "proposed_title": "EncounterForge – Instant RPG Encounter Builder", "our_price_usd": 19, "superior_features": ["Live UI with filters (CR, party size, terrain)", "One‑click export to PDF or PNG", "Dynamic scaling algorithm that auto‑balances XP", "Fully offline HTML5 app – no install, no sign‑up"], "why_buyers_switch": "Gamemasters get a ready‑to‑print encounter in seconds for the same price, without fiddling with PDFs, and can adjust difficulty on the fly.", "replicated_lead_engine": "1. Publish a 1‑minute tutorial video on YouTube titled ‘Create a Balanced Encounter in 30 seconds’. 2. Pin the video on Reddit r/DnD with a link to a free demo page. 3. Capture email via a hidden‑field download of a sample encounter. 4. Send automated drip with a limited‑time $19 offer.", "proofread_pitch_copy": "Tired of hunting through PDFs for the perfect fight? EncounterForge lets you generate a balanced encounter in seconds, customize it, and export instantly – all for $19, no signup required."}, {"id": "INTEL_20261213_1239_2", "created_utc": "2026-12-13 12:39 UTC", "status": "pending", "model_used": "Groq:openai/gpt-oss-120b", "category": "Web App", "market_niche": "Adults with ADHD or chronic focus challenges who want a simple, offline habit‑tracker plus Pomodoro timer", "demand_signals": "Google Keyword Planner shows 4.8k monthly searches for 'ADHD habit tracker'; r/ADHD community posts >2k requests for an integrated timer; Etsy habit‑tracker templates sell out weekly at $15‑$20.", "competitor_archetype": "Etsy seller offering a Notion habit‑tracker template", "competitor_price": "$15 one-time download", "competitor_lead_playbook": "1. Create eye‑catching Pinterest pin linking to Etsy shop. 2. Use SEO keywords 'ADHD planner' to appear in Etsy search. 3. Offer a free PDF sample in exchange for email, then upsell the full Notion template.", "competitor_weaknesses": ["Requires Notion account and internet", "No built‑in Pomodoro timer", "Limited visual analytics; users must edit manually"], "proposed_title": "ADHD Turbo Tracker – 1‑Click Habit & Pomodoro Dashboard", "our_price_usd": 29, "superior_features": ["Integrated Pomodoro timer with custom session lengths", "Offline‑first HTML5 dashboard – works on any browser", "CSV export of daily/weekly habit data", "Heat‑map visualization and auto‑reminders via email"], "why_buyers_switch": "Users get a ready‑to‑use habit system with a timer in one static file, avoiding Notion sign‑ups and paying only $29 for lifetime access.", "replicated_lead_engine": "1. Post a carousel on Instagram Reels showing a 30‑second habit + timer demo. 2. Add a link in bio to a free ‘30‑day habit starter’ page that captures email. 3. Follow up with a 3‑email sequence highlighting the $29 lifetime deal.", "proofread_pitch_copy": "Boost focus and build habits without the hassle of a cloud app. ADHD Turbo Tracker combines a Pomodoro timer and habit dashboard in a single offline page – yours for just $29."}, {"id": "INTEL_20261213_1239_3", "created_utc": "2026-12-13 12:39 UTC", "status": "pending", "model_used": "Groq:openai/gpt-oss-120b", "category": "Web App", "market_niche": "Indie game developers who need to forecast revenue from Kickstarter, Steam, and Patreon before launch", "demand_signals": "Search volume 2.9k/mo for 'game revenue calculator'; Indie dev Discords share links to paid spreadsheets ($45‑$80); YouTube tutorials on 'how to model game earnings' get >50k views and link to paid tools.", "competitor_archetype": "Gumroad vendor selling a pre‑made Excel revenue model", "competitor_price": "$49 one-time download", "competitor_lead_playbook": "1. Publish a YouTube walkthrough of the spreadsheet. 2. Include Gumroad link in video description. 3. Offer a 5‑page teaser PDF for email capture, then upsell the full model.", "competitor_weaknesses": ["Static Excel – hard to edit on mobile", "No scenario sliders; users must change cells manually", "Only US‑dollar assumptions; no multi‑currency support"], "proposed_title": "GameDev Revenue Engine – Interactive HTML5 Calculator", "our_price_usd": 45, "superior_features": ["Slider‑based scenario builder (price, conversion, DLC)", "Multi‑currency conversion with live rates", "Instant CSV export and shareable link", "Runs offline in any browser – no Excel needed"], "why_buyers_switch": "Developers can model dozens of revenue scenarios instantly on any device for $45, eliminating the clunky Excel file and hidden currency limits.", "replicated_lead_engine": "1. Write a Medium article titled ‘Predict Your Indie Game Income in 5 Minutes’. 2. Embed a free interactive demo with limited sliders. 3. Capture visitor email for full version download. 4. Send automated $45 limited‑time offer email.", "proofread_pitch_copy": "Stop guessing your game’s earnings. GameDev Revenue Engine lets you simulate Kickstarter, Steam, and Patreon income with sliders, export results, and run offline – all for $45."}, {"id": "INTEL_20261213_1245_1", "created_utc": "2026-12-13 12:45 UTC", "status": "pending", "model_used": "Groq:openai/gpt-oss-120b", "category": "Web App", "market_niche": "Solo website owners & small e‑commerce shops needing quick GDPR/CCPA cookie compliance without a monthly SaaS bill", "demand_signals": "Google searches for \"free cookie consent generator\" up 73% YoY; 12K+ installs of free cookie‑scanner extensions in the last month; compliance notices from browsers are driving urgent fixes.", "competitor_archetype": "Cookiebot (SaaS), GDPR Cookie Scanner (Gumroad)", "competitor_price": "$49/mo subscription", "competitor_lead_playbook": "1) Run paid Google ads targeting \"cookie compliance\" keywords. 2) Offer a 14‑day free trial via a landing page. 3) Capture email, onboard with a video demo. 4) Upsell to paid plan after trial ends.", "competitor_weaknesses": ["Recurring subscription pressure", "Limited offline scanning – needs internet connection", "Extra fees for premium language packs"], "proposed_title": "CookieGuard Lite – One‑Click Offline GDPR/CCPA Scanner & Banner Builder", "our_price_usd": 19, "superior_features": ["Full offline site scan (no internet required after download)", "Unlimited one‑time use – no subscriptions", "Multi‑language banner templates with auto‑adjustable font sizing", "Instant PDF compliance report + ready‑to‑paste HTML snippet"], "why_buyers_switch": "Buyers get a permanent, no‑recurring tool that works offline and delivers a ready‑to‑publish banner plus a compliance report for a single $19 fee.", "replicated_lead_engine": "1) Publish a free \"Cookie Checklist\" PDF on a simple landing page (Google Docs hosted). 2) Promote the PDF via Reddit r/SmallBusiness, Hacker News, and SEO‑optimized blog post titled \"How to Pass a Cookie Audit in 5 Minutes\". 3) Capture email in exchange for the checklist. 4) Auto‑email the download link for CookieGuard Lite with a 48‑hour limited‑time $19 coupon.", "proofread_pitch_copy": "Tired of pricey monthly cookie‑compliance services? CookieGuard Lite scans your site offline, builds a ready‑to‑paste banner, and generates a PDF audit report—all for a single $19 payment. Stay compliant without a subscription."}, {"id": "INTEL_20261213_1245_2", "created_utc": "2026-12-13 12:45 UTC", "status": "pending", "model_used": "Groq:openai/gpt-oss-120b", "category": "Creator & Business Template", "market_niche": "Indie board‑game designers coordinating remote playtests and gathering structured feedback", "demand_signals": "Reddit r/boardgames playtest threads grew 58% in 6 months; Google Trends shows \"playtest schedule template\" spikes each quarter; creators are paying $30‑$40 for printable kits on Etsy.", "competitor_archetype": "Playtest Planner (Etsy seller)", "competitor_price": "$29 one‑time download", "competitor_lead_playbook": "1) List product on Etsy with SEO‑rich tags. 2) Use Etsy ads to appear in \"playtest\" searches. 3) Offer a 2‑page preview image; buyer purchases and receives instant download.", "competitor_weaknesses": ["Static PDFs – no dynamic scheduling", "No automated email reminders for participants", "No built‑in feedback forms, requiring separate tools"], "proposed_title": "PlayTest Pro Kit – Drag‑Drop Scheduler + Auto‑Email + Feedback Forms (HTML5)", "our_price_usd": 9, "superior_features": ["Interactive drag‑and‑drop session builder (works offline in browser)", "One‑click email reminder generator with customizable templates", "Embedded feedback questionnaire that exports to CSV", "Printable score sheets and session summary PDFs"], "why_buyers_switch": "For just $9, designers get a fully interactive, offline‑ready playtest manager that handles scheduling, reminders, and feedback—everything the $29 static PDF lacks.", "replicated_lead_engine": "1) Write a guest post \"5 Secrets to Running Remote Board‑Game Playtests\" for popular board‑game blogs. 2) Include a free \"Playtest Checklist\" Google Sheet download that requires email sign‑up. 3) Auto‑email the PlayTest Pro Kit link with a limited‑time $9 coupon. 4) Follow up with a 3‑day reminder email.", "proofread_pitch_copy": "Run remote playtests like a pro with PlayTest Pro Kit – an offline HTML5 tool that lets you schedule sessions, send reminder emails, and collect feedback, all for a one‑time $9 price. No more juggling PDFs and separate apps."}, {"id": "INTEL_20261213_1245_3", "created_utc": "2026-12-13 12:45 UTC", "status": "pending", "model_used": "Groq:openai/gpt-oss-120b", "category": "Web App", "market_niche": "Social‑media marketers & small agencies needing fast hashtag‑based Instagram post data without API costs", "demand_signals": "Search volume for \"instagram hashtag scraper free\" up 84% YoY; 4.2K+ Fiverr gigs offering hashtag scraping at $100+; Instagram API rate limits push users to unofficial tools.", "competitor_archetype": "InstaScrape Pro (Fiverr gig)", "competitor_price": "$150 Fiverr gig", "competitor_lead_playbook": "1) Fiverr gig title optimized for \"Instagram hashtag scraper\". 2) Offer a 2‑day turnaround sample. 3) Collect buyer email after order, upsell to custom automation scripts.", "competitor_weaknesses": ["High one‑off price with no updates", "Requires buyer to trust freelancer’s manual work", "Limited to a few hashtags per order"], "proposed_title": "HashtagHarvest – Unlimited Offline Instagram Hashtag Scraper", "our_price_usd": 45, "superior_features": ["Unlimited hashtags per run, no per‑hashtag caps", "Instant CSV/JSON export with date, likes, comments, and post URL", "Built‑in duplicate filter and sorting by engagement", "Runs entirely in the browser – no proxies or API keys needed"], "why_buyers_switch": "At $45, marketers get a permanent, self‑service scraper that handles unlimited hashtags instantly, eliminating costly freelancer fees and waiting times.", "replicated_lead_engine": "1) Publish a step‑by‑step tutorial \"How to Extract 10,000 Instagram Posts by Hashtag for Free\" on Medium and link to a free \"HashtagHarvest Mini Demo\" (limited to 5 hashtags). 2) Capture email for the demo download. 3) Auto‑email full HashtagHarvest with a 30‑day $45 coupon. 4) Send a follow‑up case‑study email showing ROI from a 3‑day test.", "proofread_pitch_copy": "Skip pricey freelancers and scrape any Instagram hashtag you need with HashtagHarvest – an offline browser tool that exports unlimited posts to CSV for a one‑time $45 fee. Get data fast, clean, and on your own terms."}, {"id": "INTEL_20261213_1253_1", "created_utc": "2026-12-13 12:53 UTC", "status": "pending", "model_used": "Groq:openai/gpt-oss-120b", "category": "Web App", "market_niche": "Independent contractors (plumbers, electricians, HVAC) who need to create instant, branded PDF quotes on-site without expensive SaaS", "demand_signals": "Google Trends shows 'quote template plumber' up 42% YoY; 4,200+ reviews on Jobber complaining about subscription costs; freelancers on Reddit ask for free quote generator", "competitor_archetype": "SaaS subscription (Jobber, Housecall Pro) and Gumroad template sellers", "competitor_price": "$69/mo subscription", "competitor_lead_playbook": "1. Run Facebook ads targeting 'plumbing software'; 2. Offer 14‑day free trial landing page; 3. Capture email, send demo video; 4. Follow up with sales call; 5. Close on subscription.", "competitor_weaknesses": ["High monthly fees", "Requires internet connection", "Complex onboarding with hidden add‑on costs"], "proposed_title": "QuoteForge – Offline Pro Quote Builder", "our_price_usd": 29, "superior_features": ["One‑click PDF export with custom branding", "Works 100% offline in any browser", "Built‑in cost‑calculator for labor & parts", "No recurring fees – lifetime license"], "why_buyers_switch": "Contractors get a professional quote instantly on any device without paying a monthly bill, saving both time and cash.", "replicated_lead_engine": "1. Publish a free ‘5‑point Quote Checklist’ PDF on a dedicated landing page; 2. Share the link in plumbing & electrician subreddits, Facebook groups, and niche forums; 3. Capture email in exchange for the checklist; 4. Auto‑email the free checklist plus a 2‑minute video demo of QuoteForge; 5. Include a limited‑time $29 launch coupon.", "proofread_pitch_copy": "Create razor‑sharp, branded quotes on the spot – no internet, no subscription. QuoteForge turns your rates into a polished PDF with one click, and you keep it forever for just $29. Get the tool today and start winning more jobs instantly."}, {"id": "INTEL_20261213_1253_2", "created_utc": "2026-12-13 12:53 UTC", "status": "pending", "model_used": "Groq:openai/gpt-oss-120b", "category": "Web App", "market_niche": "Small home‑service businesses (lawn care, cleaning, pest control) that need a simple dispatch calendar and route planner for 2‑10 technicians", "demand_signals": "Search volume for ‘free dispatch scheduler’ up 57% in past 6 months; Yelp reviews cite ‘hard to manage routes’ for small crews; 2,300+ installs of “Google Sheets Dispatch Template” on Gumroad", "competitor_archetype": "SaaS dispatch platforms (Onfleet, ServiceM8) and Fiverr custom spreadsheet gigs", "competitor_price": "$49/mo subscription", "competitor_lead_playbook": "1. Google Ads for ‘dispatch software’; 2. Landing page with demo video; 3. Free 7‑day trial sign‑up; 4. Email drip highlighting features; 5. Upsell premium add‑ons.", "competitor_weaknesses": ["Monthly cost scales with number of jobs", "Steep learning curve", "No offline mode – crashes on spotty Wi‑Fi"], "proposed_title": "RouteSnap – Offline Dispatch & Calendar", "our_price_usd": 45, "superior_features": ["Drag‑and‑drop daily calendar with auto‑conflict warnings", "Built‑in Google‑Maps route optimizer that works offline", "Instant SMS‑ready job sheets (plain‑text)", "Lifetime updates, no hidden fees"], "why_buyers_switch": "RouteSnap lets tiny crews schedule, route, and send job details without a data plan, and it costs a fraction of the SaaS alternatives.", "replicated_lead_engine": "1. Write a short “Dispatch Checklist for 5‑Tech Teams” blog post; 2. Post to LinkedIn groups for cleaning & landscaping pros; 3. Pin the post on Pinterest with a free checklist download; 4. Capture email, send automated 2‑minute demo video of RouteSnap; 5. Offer a $45 early‑bird coupon.", "proofread_pitch_copy": "Never miss a job or waste miles again. RouteSnap gives you an offline calendar, smart routing, and ready‑to‑text job sheets for just $45. Simple, fast, and owned forever."}, {"id": "INTEL_20261213_1253_3", "created_utc": "2026-12-13 12:53 UTC", "status": "pending", "model_used": "Groq:openai/gpt-oss-120b", "category": "Creator & Business Template", "market_niche": "Freelance designers, copywriters, and consultants who struggle with client onboarding and monthly status reports", "demand_signals": "Google searches for ‘client onboarding template’ up 63%; 1,800+ Upwork freelancers mention “reporting pain” in reviews; existing tools (HoneyBook) charge $40/mo.", "competitor_archetype": "SaaS client portals (HoneyBook, Dubsado) and Fiverr “custom onboarding doc” gigs", "competitor_price": "$40/mo subscription", "competitor_lead_playbook": "1. Run Instagram ads to creative freelancers; 2. Direct to landing page with free “client questionnaire”; 3. Collect email, nurture with case studies; 4. Offer 14‑day trial of portal; 5. Convert to paid plan.", "competitor_weaknesses": ["Recurring subscription", "Locked into proprietary platform", "Limited customization – branding feels generic"], "proposed_title": "Onboardly Kit – Plug‑and‑Play Client Portal Pack", "our_price_usd": 19, "superior_features": ["Editable HTML5 dashboard you host on any site", "Instant PDF report generator with custom branding", "Email‑only workflow – no login for clients", "Lifetime license with free future template updates"], "why_buyers_switch": "Onboardly gives freelancers a professional client experience they can host themselves, eliminating monthly fees and branding constraints.", "replicated_lead_engine": "1. Release a free ‘Client Onboarding Checklist’ on a Typeform landing page; 2. Promote in design & copywriter Discord servers and r/freelance; 3. Capture email, auto‑send the checklist plus a 90‑second walkthrough video of Onboardly Kit; 4. Include a limited‑time $19 coupon code.", "proofread_pitch_copy": "Turn chaotic client intake into a sleek, branded experience without paying a subscription. Onboardly Kit is a ready‑to‑embed dashboard that creates PDFs and emails for $19 once. Start impressing clients today."}];
-const STORAGE_KEY = "chronos_command_center_decisions_v1";
-const GH_CFG_KEY = "chronos_gh_sync_cfg_v1";
-let currentFilter = "all";
+    <section id="tab-signals" class="tab-panel">
+      <div class="grid" id="signalsGrid"></div>
+    </section>
+  </main>
 
-function loadGhCfg() {
-  try {
-    return JSON.parse(localStorage.getItem(GH_CFG_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
-
-function saveGhCfg() {
-  const repo = document.getElementById("ghRepoInput").value.trim() || "wraithline-labs/Chronos-cloud-factory";
-  const pat = document.getElementById("ghPatInput").value.trim();
-  localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repo, pat }));
-  return { repo, pat };
-}
-
-function loadDecisions() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-  } catch (e) {
-    return {};
-  }
-}
-
-function saveDecisions(map) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-}
-
-function showToast(msg, isErr) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.style.background = isErr ? "#ef4444" : "#10b981";
-  t.style.color = isErr ? "#ffffff" : "#041019";
-  t.style.display = "block";
-  setTimeout(() => { t.style.display = "none"; }, 3200);
-}
-
-function getMergedItems() {
-  const decisions = loadDecisions();
-  return RAW_ITEMS.slice().reverse().map(item => {
-    const saved = decisions[item.id] || {};
-    return Object.assign({}, item, {
-      status: item.status === "built" ? "built" : (saved.status || item.status || "pending"),
-      proofread_pitch_copy: saved.proofread_pitch_copy !== undefined ? saved.proofread_pitch_copy : item.proofread_pitch_copy
-    });
-  });
-}
-
-function setDecision(id, status, editedPitch) {
-  const decisions = loadDecisions();
-  decisions[id] = decisions[id] || {};
-  if (status) decisions[id].status = status;
-  if (editedPitch !== undefined) decisions[id].proofread_pitch_copy = editedPitch;
-  saveDecisions(decisions);
-  render();
-  if (status) showToast("Marked as " + status.toUpperCase());
-}
-
-function encodeBase64Utf8(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin);
-}
-
-async function pushApprovedToGitHub(triggerBuild) {
-  const cfg = saveGhCfg();
-  if (!cfg.pat) {
-    showToast("Enter your GitHub Token first to auto-push!", true);
-    return;
-  }
-  const approved = getMergedItems().filter(i => i.status === "approved");
-  if (!approved.length) {
-    showToast("Approve at least 1 idea first!", true);
-    return;
-  }
-  const apiPath = "https://api.github.com/repos/" + cfg.repo + "/contents/drops/approved_market_intel_builds.json";
-  const headers = {
-    "Authorization": "Bearer " + cfg.pat,
-    "Accept": "application/vnd.github+json",
-    "Content-Type": "application/json"
-  };
-  try {
-    showToast("Syncing " + approved.length + " approved idea(s) to GitHub...");
-    let sha = undefined;
-    const getResp = await fetch(apiPath, { headers });
-    if (getResp.ok) {
-      const existing = await getResp.json();
-      sha = existing.sha;
-    }
-    const body = {
-      message: "chore: approve " + approved.length + " command center build(s)",
-      content: encodeBase64Utf8(JSON.stringify(approved, null, 2)),
-      branch: "main"
-    };
-    if (sha) body.sha = sha;
-
-    const putResp = await fetch(apiPath, {
-      method: "PUT",
-      headers,
-      body: JSON.stringify(body)
-    });
-    if (!putResp.ok) {
-      const errTxt = await putResp.text();
-      throw new Error("GitHub API " + putResp.status + ": " + errTxt.slice(0, 90));
-    }
-
-    if (triggerBuild) {
-      const dispUrl = "https://api.github.com/repos/" + cfg.repo + "/actions/workflows/overnight_factory.yml/dispatches";
-      const dispResp = await fetch(dispUrl, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ ref: "main" })
-      });
-      if (!dispResp.ok) {
-        throw new Error("Queue saved, but workflow trigger returned " + dispResp.status);
+  <script id="chronosBootData" type="application/json">{"updated_at": "2026-12-13T13:46:41Z", "strategy": "$0 Overhead | 100% Async Text/Email | High-Margin Digital & Sandbox Revamps", "urls": {"site_base": "https://wraithline-labs.github.io", "gumroad_store": "https://strumcraft4.gumroad.com", "gumroad_service": "https://strumcraft4.gumroad.com/l/nzxyc", "printify_store": "https://wraithline-labs.printify.me", "contact_email": "chronoswebstudio@gmail.com"}, "pending": [{"id": "ai-search-sandbox-revamp", "title": "Wraithline AI Search & Mobile Sandbox Revamp", "category": "B2B Async Web & AEO Service", "price_tiers": "$45 Basic / $95 Standard / $185 Premium + $29-$79/mo Care", "demand_score": 98, "summary": "100% async mobile UX + llms.txt + schema sandbox overhaul for local service businesses with zero phone calls.", "status": "pending_approval", "queued_at": "2026-12-13T13:46:42Z"}, {"id": "chronos-webapp-sandbox-studio", "title": "Chronos Web App & Sandbox Revamp Studio", "category": "Single-File Offline HTML/JS App", "price_tiers": "$29 One-Time", "demand_score": 94, "summary": "Zero-dependency local HTML/CSS/JS studio for auditing mobile readiness, generating AEO copy, and logging leads.", "status": "pending_approval", "queued_at": "2026-12-13T13:46:42Z"}, {"id": "neon-link-stream-overlay", "title": "NEON_LINK Cyber-HUD Animated Stream Overlay Bundle", "category": "OBS Browser-Source Widgets", "price_tiers": "$19 One-Time", "demand_score": 89, "summary": "Zero-CDN transparent OBS browser-source timers, goal bars, and alert HUDs with URL parameter controls.", "status": "pending_approval", "queued_at": "2026-12-13T13:46:42Z"}, {"id": "pixelpulse-habit-streak-matrix", "title": "PixelPulse Habit Streak Matrix", "category": "Offline Productivity Web App", "price_tiers": "$14 One-Time", "demand_score": 86, "summary": "Single-file localStorage habit heatmap and streak tracker with JSON backup and dark cyberpunk styling.", "status": "pending_approval", "queued_at": "2026-12-13T13:46:42Z"}], "approved": [], "history": [], "signals": [], "stats": {"pending_count": 4, "approved_count": 0, "history_count": 0, "newly_queued": 4}}</script>
+  <script>
+    (function () {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./chronos_sw.js').catch(function () {});
       }
-      showToast("Pushed & triggered Overnight Factory build!");
-    } else {
-      showToast("Approved queue synced to GitHub!");
-    }
-  } catch (err) {
-    showToast(err.message || "GitHub sync failed", true);
-  }
-}
 
-function el(tag, attrs, text) {
-  const node = document.createElement(tag);
-  if (attrs) {
-    Object.keys(attrs).forEach(k => node.setAttribute(k, attrs[k]));
-  }
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
+      var bootEl = document.getElementById('chronosBootData');
+      var bootData = { pending: [], approved: [], history: [], signals: [], updated_at: '' };
+      try {
+        if (bootEl && bootEl.textContent) {
+          bootData = JSON.parse(bootEl.textContent);
+        }
+      } catch (err) {}
 
-function render() {
-  const items = getMergedItems();
-  const pendingCount = items.filter(i => i.status === "pending").length;
-  const approvedCount = items.filter(i => i.status === "approved").length;
-  const builtCount = items.filter(i => i.status === "built").length;
-  const rejectedCount = items.filter(i => i.status === "rejected").length;
+      var STORAGE_APPROVALS = 'chronos_hq_approvals_v1';
+      var STORAGE_LEDGER = 'chronos_hq_ledger_v1';
 
-  const statsBar = document.getElementById("statsBar");
-  statsBar.textContent = "";
-  statsBar.appendChild(el("span", { class: "stat-pill" }, "Pending: " + pendingCount));
-  statsBar.appendChild(el("span", { class: "stat-pill" }, "Approved: " + approvedCount));
-  statsBar.appendChild(el("span", { class: "stat-pill" }, "Built: " + builtCount));
-  statsBar.appendChild(el("span", { class: "stat-pill" }, "Rejected: " + rejectedCount));
+      function loadLocal(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
 
-  const feed = document.getElementById("feed");
-  feed.textContent = "";
+      function saveLocal(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (err) {}
+      }
 
-  const visible = items.filter(i => currentFilter === "all" ? true : i.status === currentFilter);
-  if (!visible.length) {
-    const empty = el("div", { class: "card" }, "No market intelligence items match this filter yet.");
-    feed.appendChild(empty);
-    return;
-  }
+      var approvalMap = loadLocal(STORAGE_APPROVALS, {});
+      var ledgerRows = loadLocal(STORAGE_LEDGER, []);
 
-  visible.forEach(item => {
-    const card = el("div", { class: "card " + item.status });
+      var syncEl = document.getElementById('syncTimestamp');
+      if (syncEl) {
+        syncEl.textContent = '100% Async | $0 Overhead | Last Sync: ' + (bootData.updated_at || 'Ready');
+      }
 
-    const top = el("div", { class: "card-top" });
-    const leftTop = el("div");
-    leftTop.appendChild(el("span", { class: "badge" }, item.category));
-    leftTop.appendChild(el("span", { class: "badge" }, item.status.toUpperCase()));
-    leftTop.appendChild(el("span", { class: "sub" }, item.id + " • " + item.created_utc));
-    const titleEl = el("h2", { style: "margin-top:8px;font-size:1.18rem;" }, item.proposed_title);
-    leftTop.appendChild(titleEl);
-    leftTop.appendChild(el("div", { class: "sub" }, "Target Niche: " + item.market_niche));
+      var tabs = document.querySelectorAll('.tab-btn');
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          var target = document.getElementById('tab-' + btn.getAttribute('data-tab'));
+          if (target) target.classList.add('active');
+        });
+      });
 
-    const rightTop = el("div", { style: "text-align:right;" });
-    rightTop.appendChild(el("div", { class: "price-tag" }, "Our Price: $" + item.our_price_usd));
-    rightTop.appendChild(el("div", { class: "sub" }, "Beats: " + item.competitor_price));
+      function getAllOffers() {
+        var combined = [];
+        (bootData.approved || []).forEach(function (item) {
+          combined.push(Object.assign({}, item, { status: 'approved' }));
+        });
+        (bootData.pending || []).forEach(function (item) {
+          var override = approvalMap[item.id];
+          combined.push(Object.assign({}, item, { status: override || item.status || 'pending_approval' }));
+        });
+        return combined;
+      }
 
-    top.appendChild(leftTop);
-    top.appendChild(rightTop);
-    card.appendChild(top);
+      function renderOffers() {
+        var grid = document.getElementById('offersGrid');
+        if (!grid) return;
+        grid.textContent = '';
+        var offers = getAllOffers();
+        var pendingCount = 0;
+        var approvedCount = 0;
 
-    const cols = el("div", { class: "cols" });
+        offers.forEach(function (item) {
+          var isApproved = item.status === 'approved';
+          if (isApproved) approvedCount += 1;
+          else pendingCount += 1;
 
-    const compBox = el("div", { class: "box comp" });
-    compBox.appendChild(el("h3", null, "1. Competitor Teardown & Lead Playbook"));
-    compBox.appendChild(el("p", null, "Who Sells It: " + item.competitor_archetype + " (" + item.competitor_price + ")"));
-    compBox.appendChild(el("p", null, "Proven Demand: " + item.demand_signals));
-    compBox.appendChild(el("p", null, "How They Get Leads: " + item.competitor_lead_playbook));
-    const wList = el("ul");
-    (item.competitor_weaknesses || []).forEach(w => wList.appendChild(el("li", null, "Weakness: " + w)));
-    compBox.appendChild(wList);
+          var card = document.createElement('div');
+          card.className = 'card';
 
-    const ourBox = el("div", { class: "box" });
-    ourBox.appendChild(el("h3", null, "2. Our Upgraded Offer & Replicated $0 Funnel"));
-    ourBox.appendChild(el("p", null, "Why Buyers Switch: " + item.why_buyers_switch));
-    ourBox.appendChild(el("p", null, "Replicated $0 Lead Engine: " + item.replicated_lead_engine));
-    const fList = el("ul");
-    (item.superior_features || []).forEach(f => fList.appendChild(el("li", null, "Upgrade: " + f)));
-    ourBox.appendChild(fList);
+          var badge = document.createElement('span');
+          badge.className = isApproved ? 'badge badge-green' : 'badge';
+          badge.textContent = isApproved ? 'APPROVED' : 'PENDING REVIEW';
+          card.appendChild(badge);
 
-    cols.appendChild(compBox);
-    cols.appendChild(ourBox);
-    card.appendChild(cols);
+          var title = document.createElement('h3');
+          title.textContent = item.title || item.id;
+          card.appendChild(title);
 
-    const pitchBox = el("div", { class: "pitch-box" });
-    pitchBox.appendChild(el("div", { class: "pitch-label" }, "Easy-Proofread Sales & Outreach Copy (Click to Edit Before Approving)"));
-    const ta = el("textarea", { class: "proof-edit" });
-    ta.value = item.proofread_pitch_copy || "";
-    ta.addEventListener("change", () => setDecision(item.id, null, ta.value));
-    pitchBox.appendChild(ta);
-    card.appendChild(pitchBox);
+          var price = document.createElement('div');
+          price.className = 'meta';
+          price.textContent = (item.category || 'Offer') + ' • ' + (item.price_tiers || '');
+          card.appendChild(price);
 
-    const actions = el("div", { class: "actions" });
-    const appBtn = el("button", { class: "btn-approve" }, "Approve & Queue Build");
-    appBtn.addEventListener("click", () => setDecision(item.id, "approved", ta.value));
+          var desc = document.createElement('p');
+          desc.className = 'meta';
+          desc.textContent = item.summary || '';
+          card.appendChild(desc);
 
-    const rejBtn = el("button", { class: "btn-reject" }, "Reject Idea");
-    rejBtn.addEventListener("click", () => setDecision(item.id, "rejected", ta.value));
+          var actions = document.createElement('div');
+          actions.className = 'card-actions';
 
-    const copyBtn = el("button", { class: "btn-copy" }, "Copy Proofread Pitch");
-    copyBtn.addEventListener("click", () => {
-      navigator.clipboard.writeText(ta.value).then(() => showToast("Pitch copied!"));
-    });
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = isApproved ? 'btn' : 'btn btn-green';
+          toggleBtn.textContent = isApproved ? 'Move to Pending' : 'Approve Offer';
+          toggleBtn.addEventListener('click', function () {
+            approvalMap[item.id] = isApproved ? 'pending_approval' : 'approved';
+            saveLocal(STORAGE_APPROVALS, approvalMap);
+            renderOffers();
+          });
+          actions.appendChild(toggleBtn);
 
-    actions.appendChild(appBtn);
-    actions.appendChild(rejBtn);
-    actions.appendChild(copyBtn);
-    card.appendChild(actions);
+          card.appendChild(actions);
+          grid.appendChild(card);
+        });
 
-    feed.appendChild(card);
-  });
-}
+        var kpiP = document.getElementById('kpiPending');
+        var kpiA = document.getElementById('kpiApproved');
+        var kpiH = document.getElementById('kpiHistory');
+        if (kpiP) kpiP.textContent = String(pendingCount);
+        if (kpiA) kpiA.textContent = String(approvedCount);
+        if (kpiH) kpiH.textContent = String((bootData.history || []).length);
+      }
 
-document.querySelectorAll(".btn-filter").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".btn-filter").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentFilter = btn.getAttribute("data-filter");
-    render();
-  });
-});
+      function renderLedger() {
+        var tbody = document.getElementById('ledgerBody');
+        var kpiProfit = document.getElementById('kpiProfit');
+        if (!tbody) return;
+        tbody.textContent = '';
+        var totalNet = 0;
 
-document.getElementById("pushQueueBtn").addEventListener("click", () => pushApprovedToGitHub(false));
-document.getElementById("pushAndBuildBtn").addEventListener("click", () => pushApprovedToGitHub(true));
+        ledgerRows.forEach(function (row, idx) {
+          var gross = parseFloat(row.gross) || 0;
+          var fees = parseFloat(row.fees) || 0;
+          var net = gross - fees;
+          totalNet += net;
 
-document.getElementById("copyApprovedBtn").addEventListener("click", () => {
-  const approved = getMergedItems().filter(i => i.status === "approved");
-  if (!approved.length) {
-    showToast("No approved items yet", true);
-    return;
-  }
-  const summary = approved.map(i =>
-    "[" + i.id + "] " + i.proposed_title + " ($" + i.our_price_usd + ")
-" +
-    "Niche: " + i.market_niche + "
-" +
-    "Lead Funnel: " + i.replicated_lead_engine + "
-" +
-    "Pitch: " + i.proofread_pitch_copy
-  ).join("
+          var tr = document.createElement('tr');
+          [row.date, row.item, row.channel, '$' + gross.toFixed(2), '$' + fees.toFixed(2), '$' + net.toFixed(2)].forEach(function (val) {
+            var td = document.createElement('td');
+            td.textContent = val;
+            tr.appendChild(td);
+          });
 
----
+          var actionTd = document.createElement('td');
+          var delBtn = document.createElement('button');
+          delBtn.className = 'btn btn-danger';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', function () {
+            ledgerRows.splice(idx, 1);
+            saveLocal(STORAGE_LEDGER, ledgerRows);
+            renderLedger();
+          });
+          actionTd.appendChild(delBtn);
+          tr.appendChild(actionTd);
+          tbody.appendChild(tr);
+        });
 
-");
-  navigator.clipboard.writeText(summary).then(() => showToast("Copied " + approved.length + " approved briefs!"));
-});
+        if (kpiProfit) kpiProfit.textContent = '$' + totalNet.toFixed(2);
+      }
 
-document.getElementById("exportApprovedBtn").addEventListener("click", () => {
-  const approved = getMergedItems().filter(i => i.status === "approved");
-  const blob = new Blob([JSON.stringify(approved, null, 2)], { type: "application/json;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "approved_market_intel_builds.json";
-  a.click();
-  showToast("Exported approved queue!");
-});
+      function renderSignals() {
+        var grid = document.getElementById('signalsGrid');
+        if (!grid) return;
+        grid.textContent = '';
+        var signals = bootData.signals || [];
+        if (!signals.length) {
+          var empty = document.createElement('div');
+          empty.className = 'card';
+          empty.textContent = 'No live signals cached yet. Trigger GitHub Actions to refresh.';
+          grid.appendChild(empty);
+          return;
+        }
+        signals.forEach(function (sig) {
+          var card = document.createElement('div');
+          card.className = 'card';
 
-const savedCfg = loadGhCfg();
-if (savedCfg.repo) document.getElementById("ghRepoInput").value = savedCfg.repo;
-if (savedCfg.pat) document.getElementById("ghPatInput").value = savedCfg.pat;
+          var badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = (sig.source || 'Signal') + ' • ' + (sig.points || 0) + ' pts';
+          card.appendChild(badge);
 
-render();
-</script>
+          var h3 = document.createElement('h3');
+          h3.textContent = sig.title || '';
+          card.appendChild(h3);
+
+          if (sig.url) {
+            var link = document.createElement('a');
+            link.className = 'btn';
+            link.href = sig.url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = 'Inspect Thread';
+            card.appendChild(link);
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      var addBtn = document.getElementById('addLedgerBtn');
+      if (addBtn) {
+        addBtn.addEventListener('click', function () {
+          var itemEl = document.getElementById('entryItem');
+          var chanEl = document.getElementById('entryChannel');
+          var grossEl = document.getElementById('entryGross');
+          var feesEl = document.getElementById('entryFees');
+          var itemVal = itemEl ? itemEl.value.trim() : '';
+          if (!itemVal) return;
+          ledgerRows.unshift({
+            date: new Date().toISOString().slice(0, 10),
+            item: itemVal,
+            channel: chanEl ? chanEl.value : 'Gumroad',
+            gross: parseFloat(grossEl ? grossEl.value : '0') || 0,
+            fees: parseFloat(feesEl ? feesEl.value : '0') || 0
+          });
+          saveLocal(STORAGE_LEDGER, ledgerRows);
+          if (itemEl) itemEl.value = '';
+          if (grossEl) grossEl.value = '';
+          if (feesEl) feesEl.value = '';
+          renderLedger();
+        });
+      }
+
+      var exportApprovedBtn = document.getElementById('exportApprovedBtn');
+      if (exportApprovedBtn) {
+        exportApprovedBtn.addEventListener('click', function () {
+          var approvedList = getAllOffers().filter(function (o) { return o.status === 'approved'; });
+          var blob = new Blob([JSON.stringify(approvedList, null, 2)], { type: 'application/json' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'approved_catalog.json';
+          a.click();
+        });
+      }
+
+      var resetQueueBtn = document.getElementById('resetQueueBtn');
+      if (resetQueueBtn) {
+        resetQueueBtn.addEventListener('click', function () {
+          approvalMap = {};
+          saveLocal(STORAGE_APPROVALS, approvalMap);
+          renderOffers();
+        });
+      }
+
+      var exportCsvBtn = document.getElementById('exportCsvBtn');
+      if (exportCsvBtn) {
+        exportCsvBtn.addEventListener('click', function () {
+          var lines = ['Date,Item,Channel,Gross,Fees,Net'];
+          ledgerRows.forEach(function (r) {
+            var g = parseFloat(r.gross) || 0;
+            var f = parseFloat(r.fees) || 0;
+            var n = g - f;
+            lines.push([r.date, '"' + String(r.item).replace(/"/g, '""') + '"', '"' + String(r.channel) + '"', g.toFixed(2), f.toFixed(2), n.toFixed(2)].join(','));
+          });
+          var blob = new Blob([lines.join('
+')], { type: 'text/csv' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'chronos_profit_ledger.csv';
+          a.click();
+        });
+      }
+
+      var clearLedgerBtn = document.getElementById('clearLedgerBtn');
+      if (clearLedgerBtn) {
+        clearLedgerBtn.addEventListener('click', function () {
+          ledgerRows = [];
+          saveLocal(STORAGE_LEDGER, ledgerRows);
+          renderLedger();
+        });
+      }
+
+      renderOffers();
+      renderLedger();
+      renderSignals();
+    })();
+  </script>
 </body>
 </html>
