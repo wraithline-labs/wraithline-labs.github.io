@@ -13,35 +13,39 @@
   <title>Chronos HQ — Wraithline Command Center</title>
   <style>
     :root {
-      --bg: #0a0e17;
-      --panel: #111827;
-      --panel-alt: #1e293b;
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1e293b;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-dark: #082f49;
       --green: #10b981;
+      --green-dark: #052e16;
       --amber: #f59e0b;
       --red: #ef4444;
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
     }
-    header {
+    .topbar {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
     }
-    .header-top {
-      max-width: 1120px;
+    .topbar-inner {
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -55,22 +59,24 @@
       gap: 12px;
     }
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       border: 1px solid var(--accent);
+      flex-shrink: 0;
     }
-    .brand h1 {
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
       margin: 0;
-      font-size: 1.15rem;
-      letter-spacing: 0.02em;
+      color: var(--text);
     }
-    .brand p {
-      margin: 0;
-      font-size: 0.8rem;
+    .brand-sub {
+      font-size: 0.78rem;
       color: var(--muted);
+      margin: 2px 0 0;
     }
-    .quick-links {
+    .top-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -80,113 +86,227 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 12px;
+      padding: 9px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--panel-alt);
+      background: var(--surface-2);
       color: var(--text);
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
+    .btn:active { transform: scale(0.98); }
     .btn-primary {
       background: var(--accent);
-      color: #082f49;
+      color: var(--accent-dark);
       border-color: var(--accent);
     }
     .btn-green {
       background: var(--green);
-      color: #052e16;
+      color: var(--green-dark);
       border-color: var(--green);
     }
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: var(--amber);
+    }
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
+      background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
       border-color: var(--red);
     }
-    .container {
-      max-width: 1120px;
+    .main-wrap {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 18px 16px 80px;
     }
-    .tabs {
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      z-index: 100;
+      display: none;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .kpi-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--accent);
+    }
+    .kpi-value.green { color: var(--green); }
+    .nav-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      padding: 9px 14px;
-      border-radius: 8px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--panel);
+      margin-bottom: 20px;
+    }
+    .nav-tab {
+      flex: 1 1 auto;
+      min-width: 120px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--muted);
-      font-weight: 600;
       font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
+      text-align: center;
     }
-    .tab-btn.active {
+    .nav-tab.active {
       background: var(--accent);
-      color: #082f49;
-      border-color: var(--accent);
+      color: var(--accent-dark);
     }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--panel);
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .panel {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
+      margin-bottom: 16px;
     }
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .panel-desc {
+      margin: 4px 0 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .offer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
-      background: rgba(56, 189, 248, 0.15);
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .badge-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge-approved {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-info {
+      background: rgba(56, 189, 248, 0.16);
       color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .offer-title {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .offer-meta {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
       margin-bottom: 8px;
     }
-    .badge-green {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
-    }
-    .meta {
-      font-size: 0.82rem;
+    .offer-summary {
+      font-size: 0.84rem;
       color: var(--muted);
-      margin: 4px 0;
+      margin: 0 0 14px;
     }
-    .card-actions {
+    .card-footer {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
-    .ledger-form {
+    .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    input, select {
+    label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    input, select, textarea {
       width: 100%;
-      padding: 9px 10px;
+      padding: 9px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
       font-size: 0.85rem;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .table-wrap {
+      overflow-x: auto;
     }
     table {
       width: 100%;
@@ -198,111 +318,145 @@
       padding: 10px 8px;
       border-bottom: 1px solid var(--border);
     }
-    th { color: var(--muted); }
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .kpi {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .kpi-label {
-      font-size: 0.75rem;
+    th {
       color: var(--muted);
+      font-size: 0.76rem;
       text-transform: uppercase;
     }
-    .kpi-val {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-top: 2px;
-      color: var(--accent);
+    .dispatch-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      color: #e2e8f0;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-top">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
         <img src="./chronos_icon_192.png" alt="Chronos HQ" />
         <div>
-          <h1>Chronos HQ — Wraithline Command Center</h1>
-          <p id="syncTimestamp">100% Async | $0 Overhead | Loading sync state...</p>
+          <h1 class="brand-title">Chronos HQ — Wraithline Command Center</h1>
+          <p class="brand-sub" id="headerStatus">100% Async • $0 Overhead • Syncing...</p>
         </div>
       </div>
-      <div class="quick-links">
-        <a class="btn btn-primary" href="https://strumcraft4.gumroad.com/l/nzxyc" target="_blank" rel="noopener">Revamp Checkout</a>
-        <a class="btn" href="https://strumcraft4.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
-        <a class="btn" href="https://wraithline-labs.printify.me" target="_blank" rel="noopener">Printify</a>
-        <a class="btn" href="https://wraithline-labs.github.io/" target="_blank" rel="noopener">Storefront</a>
-        <a class="btn btn-green" href="https://github.com/wraithline-labs/Chronos-cloud-factory/actions" target="_blank" rel="noopener">GitHub Actions</a>
+      <div class="top-actions">
+        <button type="button" class="btn btn-primary" id="installPwaBtn" style="display:none;">Install App</button>
+        <a class="btn btn-green" href="https://github.com/wraithline-labs/Chronos-cloud-factory/actions/workflows/overnight_factory.yml" target="_blank" rel="noopener">Run Cloud Build</a>
+        <a class="btn" href="https://strumcraft4.gumroad.com/l/nzxyc" target="_blank" rel="noopener">Revamp Checkout</a>
+        <a class="btn" href="https://wraithline-labs.github.io/" target="_blank" rel="noopener">Public Storefront</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="kpi-row">
-      <div class="kpi">
+  <main class="main-wrap">
+    <section class="kpi-grid">
+      <div class="kpi-card">
         <div class="kpi-label">Pending Queue</div>
-        <div class="kpi-val" id="kpiPending">0</div>
+        <div class="kpi-value" id="kpiPending">0</div>
       </div>
-      <div class="kpi">
+      <div class="kpi-card">
         <div class="kpi-label">Approved Offers</div>
-        <div class="kpi-val" id="kpiApproved">0</div>
+        <div class="kpi-value green" id="kpiApproved">0</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Catalog Drops</div>
-        <div class="kpi-val" id="kpiHistory">0</div>
+      <div class="kpi-card">
+        <div class="kpi-label">Published Drops</div>
+        <div class="kpi-value" id="kpiDrops">0</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Net Profit ($0 Overhead)</div>
-        <div class="kpi-val" id="kpiProfit">$0.00</div>
+      <div class="kpi-card">
+        <div class="kpi-label">Gross Revenue</div>
+        <div class="kpi-value" id="kpiGross">$0.00</div>
       </div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="approvals">Approval Queue & Intel</button>
-      <button class="tab-btn" data-tab="ledger">Inventory & Profit Ledger</button>
-      <button class="tab-btn" data-tab="signals">Live Market Signals</button>
-    </div>
-
-    <section id="tab-approvals" class="tab-panel active">
-      <div class="card" style="margin-bottom: 16px;">
-        <h3>Offer Approval Pipeline</h3>
-        <p class="meta">Approve high-margin offers locally, export <code>approved_catalog.json</code>, or dispatch straight to Gumroad/Printify.</p>
-        <div class="card-actions">
-          <button class="btn btn-primary" id="exportApprovedBtn">Download approved_catalog.json</button>
-          <button class="btn" id="resetQueueBtn">Reset Local Overrides</button>
-        </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Net Profit ($0 Cost)</div>
+        <div class="kpi-value green" id="kpiProfit">$0.00</div>
       </div>
-      <div class="grid" id="offersGrid"></div>
     </section>
 
-    <section id="tab-ledger" class="tab-panel">
-      <div class="card" style="margin-bottom: 16px;">
-        <h3>Add Sale / Inventory Entry</h3>
-        <div class="ledger-form">
-          <input type="text" id="entryItem" placeholder="Offer or SKU (e.g., Standard Revamp)" />
-          <select id="entryChannel">
-            <option value="Gumroad Service">Gumroad Service ($45/$95/$185)</option>
-            <option value="No-Touch Care">No-Touch Care ($29-$79/mo)</option>
-            <option value="Gumroad Digital">Gumroad Digital Drop</option>
-            <option value="Printify Merch">Printify Merch</option>
-          </select>
-          <input type="number" id="entryGross" step="0.01" placeholder="Gross ($)" />
-          <input type="number" id="entryFees" step="0.01" placeholder="Platform Fees ($)" />
-          <button class="btn btn-green" id="addLedgerBtn">Log Entry</button>
+    <nav class="nav-tabs" id="mainNavTabs" role="tablist">
+      <button type="button" class="nav-tab active" data-target="view-approvals">1. Offer Approvals</button>
+      <button type="button" class="nav-tab" data-target="view-ledger">2. Profit Ledger</button>
+      <button type="button" class="nav-tab" data-target="view-dispatch">3. Async Dispatch</button>
+      <button type="button" class="nav-tab" data-target="view-intel">4. Market Signals & Links</button>
+    </nav>
+
+    <section id="view-approvals" class="view-section active">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Product & Service Approval Queue</h2>
+            <p class="panel-desc">Approve offers for your next factory build, add custom ideas, or export <code>approved_catalog.json</code>.</p>
+          </div>
+          <div class="top-actions">
+            <button type="button" class="btn btn-primary" id="btnExportApproved">Export approved_catalog.json</button>
+            <button type="button" class="btn btn-amber" id="btnResetApprovals">Reset Local Edits</button>
+          </div>
         </div>
-        <div class="card-actions">
-          <button class="btn btn-primary" id="exportCsvBtn">Export Ledger CSV</button>
-          <button class="btn btn-danger" id="clearLedgerBtn">Clear Ledger</button>
+        <div class="form-grid">
+          <div>
+            <label for="newOfferTitle">New Offer Title</label>
+            <input type="text" id="newOfferTitle" placeholder="e.g., HVAC Local AEO Sandbox Pack" />
+          </div>
+          <div>
+            <label for="newOfferCat">Category</label>
+            <input type="text" id="newOfferCat" placeholder="e.g., B2B Async Revamp" />
+          </div>
+          <div>
+            <label for="newOfferPrice">Pricing Tier</label>
+            <input type="text" id="newOfferPrice" placeholder="e.g., $95 Standard / $49 Care" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn btn-green" id="btnAddOffer" style="width:100%;">+ Queue & Approve</button>
+          </div>
         </div>
       </div>
-      <div class="card" style="overflow-x: auto;">
+      <div class="cards-grid" id="offersContainer"></div>
+    </section>
+
+    <section id="view-ledger" class="view-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Inventory & Profit Ledger</h2>
+            <p class="panel-desc">Track Gumroad revamps, No-Touch Care subscriptions, digital drops, and Printify merch sales locally.</p>
+          </div>
+          <div class="top-actions">
+            <button type="button" class="btn btn-primary" id="btnExportCsv">Download CSV</button>
+            <button type="button" class="btn btn-danger" id="btnClearLedger">Clear All Rows</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="ledItem">Offer / SKU Name</label>
+            <input type="text" id="ledItem" placeholder="Standard Sandbox Revamp" />
+          </div>
+          <div>
+            <label for="ledChannel">Channel</label>
+            <select id="ledChannel">
+              <option value="Gumroad Async Revamp">Gumroad Async Revamp ($45/$95/$185)</option>
+              <option value="No-Touch Care Plan">No-Touch Care Plan ($29-$79/mo)</option>
+              <option value="Gumroad Digital Drop">Gumroad Digital Drop</option>
+              <option value="Printify Merch">Printify Merch</option>
+            </select>
+          </div>
+          <div>
+            <label for="ledGross">Gross Sale ($)</label>
+            <input type="number" id="ledGross" step="0.01" placeholder="95.00" />
+          </div>
+          <div>
+            <label for="ledFees">Platform Fees ($)</label>
+            <input type="number" id="ledFees" step="0.01" placeholder="9.80" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn btn-green" id="btnAddSale" style="width:100%;">+ Log Sale</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel table-wrap">
         <table>
           <thead>
             <tr>
@@ -315,85 +469,187 @@
               <th>Action</th>
             </tr>
           </thead>
-          <tbody id="ledgerBody"></tbody>
+          <tbody id="ledgerTableBody"></tbody>
         </table>
       </div>
     </section>
 
-    <section id="tab-signals" class="tab-panel">
-      <div class="grid" id="signalsGrid"></div>
+    <section id="view-dispatch" class="view-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">100% Async Client Outreach & Delivery Generator</h2>
+            <p class="panel-desc">Generate zero-phone-call sandbox audit messages and delivery handoffs for local service leads.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="dispBiz">Business Name</label>
+            <input type="text" id="dispBiz" placeholder="Apex Plumbing & Drain" />
+          </div>
+          <div>
+            <label for="dispUrl">Current Site or Sandbox URL</label>
+            <input type="text" id="dispUrl" placeholder="https://wraithline-labs.github.io/demos/apex/" />
+          </div>
+          <div>
+            <label for="dispTemplate">Message Template</label>
+            <select id="dispTemplate">
+              <option value="audit">Cold Async Sandbox Preview Pitch</option>
+              <option value="delivery">Paid Revamp Delivery + Care Upsell</option>
+              <option value="care">Monthly No-Touch Care Check-In</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn btn-primary" id="btnGenMessage" style="width:100%;">Generate Copy</button>
+          </div>
+        </div>
+        <div class="dispatch-box" id="dispatchOutput">Click "Generate Copy" to build a 100% async email/SMS script.</div>
+        <div class="card-footer" style="margin-top:12px;">
+          <button type="button" class="btn btn-green" id="btnCopyDispatch">Copy to Clipboard</button>
+          <a class="btn" id="btnMailtoDispatch" href="mailto:chronoswebstudio@gmail.com">Open in Email App</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-intel" class="view-section">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Storefront & Factory Endpoints</h2>
+            <p class="panel-desc">Direct zero-overhead links for your storefronts, repositories, and automation triggers.</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <a class="btn btn-primary" href="https://strumcraft4.gumroad.com/l/nzxyc" target="_blank" rel="noopener">Direct Revamp Checkout</a>
+          <a class="btn" href="https://strumcraft4.gumroad.com" target="_blank" rel="noopener">Gumroad Storefront</a>
+          <a class="btn" href="https://wraithline-labs.printify.me" target="_blank" rel="noopener">Printify Merch Store</a>
+          <a class="btn" href="https://wraithline-labs.github.io/" target="_blank" rel="noopener">Wraithline Hub</a>
+          <a class="btn" href="https://github.com/wraithline-labs/Chronos-cloud-factory" target="_blank" rel="noopener">Private Factory Repo</a>
+          <a class="btn" href="https://github.com/wraithline-labs/wraithline-labs.github.io" target="_blank" rel="noopener">Public Pages Repo</a>
+        </div>
+      </div>
+      <div class="cards-grid" id="signalsContainer"></div>
     </section>
   </main>
 
-  <script id="chronosBootData" type="application/json">{"updated_at": "2026-12-13T13:46:41Z", "strategy": "$0 Overhead | 100% Async Text/Email | High-Margin Digital & Sandbox Revamps", "urls": {"site_base": "https://wraithline-labs.github.io", "gumroad_store": "https://strumcraft4.gumroad.com", "gumroad_service": "https://strumcraft4.gumroad.com/l/nzxyc", "printify_store": "https://wraithline-labs.printify.me", "contact_email": "chronoswebstudio@gmail.com"}, "pending": [{"id": "ai-search-sandbox-revamp", "title": "Wraithline AI Search & Mobile Sandbox Revamp", "category": "B2B Async Web & AEO Service", "price_tiers": "$45 Basic / $95 Standard / $185 Premium + $29-$79/mo Care", "demand_score": 98, "summary": "100% async mobile UX + llms.txt + schema sandbox overhaul for local service businesses with zero phone calls.", "status": "pending_approval", "queued_at": "2026-12-13T13:46:42Z"}, {"id": "chronos-webapp-sandbox-studio", "title": "Chronos Web App & Sandbox Revamp Studio", "category": "Single-File Offline HTML/JS App", "price_tiers": "$29 One-Time", "demand_score": 94, "summary": "Zero-dependency local HTML/CSS/JS studio for auditing mobile readiness, generating AEO copy, and logging leads.", "status": "pending_approval", "queued_at": "2026-12-13T13:46:42Z"}, {"id": "neon-link-stream-overlay", "title": "NEON_LINK Cyber-HUD Animated Stream Overlay Bundle", "category": "OBS Browser-Source Widgets", "price_tiers": "$19 One-Time", "demand_score": 89, "summary": "Zero-CDN transparent OBS browser-source timers, goal bars, and alert HUDs with URL parameter controls.", "status": "pending_approval", "queued_at": "2026-12-13T13:46:42Z"}, {"id": "pixelpulse-habit-streak-matrix", "title": "PixelPulse Habit Streak Matrix", "category": "Offline Productivity Web App", "price_tiers": "$14 One-Time", "demand_score": 86, "summary": "Single-file localStorage habit heatmap and streak tracker with JSON backup and dark cyberpunk styling.", "status": "pending_approval", "queued_at": "2026-12-13T13:46:42Z"}], "approved": [], "history": [], "signals": [], "stats": {"pending_count": 4, "approved_count": 0, "history_count": 0, "newly_queued": 4}}</script>
+  <div class="toast" id="toastBox">Saved</div>
+  <script id="chronosBootPayload" type="application/json">{"updated_at": "2026-12-13T13:54:23Z", "strategy": "$0 Overhead | 100% Async Text/Email | High-Margin Digital & Sandbox Revamps", "urls": {"site_base": "https://wraithline-labs.github.io", "gumroad_store": "https://strumcraft4.gumroad.com", "gumroad_service": "https://strumcraft4.gumroad.com/l/nzxyc", "printify_store": "https://wraithline-labs.printify.me", "contact_email": "chronoswebstudio@gmail.com"}, "pending": [{"id": "ai-search-sandbox-revamp", "title": "Wraithline AI Search & Mobile Sandbox Revamp", "category": "B2B Async Web & AEO Service", "price_tiers": "$45 Basic / $95 Standard / $185 Premium + $29-$79/mo Care", "demand_score": 98, "summary": "100% async mobile UX + llms.txt + schema sandbox overhaul for local service businesses with zero phone calls.", "status": "pending_approval", "queued_at": "2026-12-13T13:54:24Z"}, {"id": "chronos-webapp-sandbox-studio", "title": "Chronos Web App & Sandbox Revamp Studio", "category": "Single-File Offline HTML/JS App", "price_tiers": "$29 One-Time", "demand_score": 94, "summary": "Zero-dependency local HTML/CSS/JS studio for auditing mobile readiness, generating AEO copy, and logging leads.", "status": "pending_approval", "queued_at": "2026-12-13T13:54:24Z"}, {"id": "neon-link-stream-overlay", "title": "NEON_LINK Cyber-HUD Animated Stream Overlay Bundle", "category": "OBS Browser-Source Widgets", "price_tiers": "$19 One-Time", "demand_score": 89, "summary": "Zero-CDN transparent OBS browser-source timers, goal bars, and alert HUDs with URL parameter controls.", "status": "pending_approval", "queued_at": "2026-12-13T13:54:24Z"}, {"id": "pixelpulse-habit-streak-matrix", "title": "PixelPulse Habit Streak Matrix", "category": "Offline Productivity Web App", "price_tiers": "$14 One-Time", "demand_score": 86, "summary": "Single-file localStorage habit heatmap and streak tracker with JSON backup and dark cyberpunk styling.", "status": "pending_approval", "queued_at": "2026-12-13T13:54:24Z"}], "approved": [], "history": [], "signals": [], "stats": {"pending_count": 4, "approved_count": 0, "history_count": 0, "newly_queued": 4}}</script>
   <script>
     (function () {
+      var toastTimer = null;
+      function showToast(msg) {
+        var box = document.getElementById('toastBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.style.display = 'block';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          box.style.display = 'none';
+        }, 2400);
+      }
+
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./chronos_sw.js').catch(function () {});
       }
 
-      var bootEl = document.getElementById('chronosBootData');
-      var bootData = { pending: [], approved: [], history: [], signals: [], updated_at: '' };
+      var deferredPrompt = null;
+      var installBtn = document.getElementById('installPwaBtn');
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = 'inline-flex';
+      });
+      if (installBtn) {
+        installBtn.addEventListener('click', function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.finally(function () {
+            deferredPrompt = null;
+            installBtn.style.display = 'none';
+          });
+        });
+      }
+
+      var bootData = {
+        updated_at: 'Ready',
+        urls: {
+          gumroad_service: 'https://strumcraft4.gumroad.com/l/nzxyc',
+          contact_email: 'chronoswebstudio@gmail.com'
+        },
+        pending: [],
+        approved: [],
+        history: [],
+        signals: []
+      };
       try {
-        if (bootEl && bootEl.textContent) {
-          bootData = JSON.parse(bootEl.textContent);
+        var bootNode = document.getElementById('chronosBootPayload');
+        if (bootNode && bootNode.textContent) {
+          var parsed = JSON.parse(bootNode.textContent);
+          bootData = Object.assign(bootData, parsed);
         }
-      } catch (err) {}
+      } catch (e) {}
 
-      var STORAGE_APPROVALS = 'chronos_hq_approvals_v1';
-      var STORAGE_LEDGER = 'chronos_hq_ledger_v1';
+      var headerStatus = document.getElementById('headerStatus');
+      if (headerStatus) {
+        headerStatus.textContent = '100% Async • $0 Overhead • Synced: ' + (bootData.updated_at || 'Live');
+      }
 
-      function loadLocal(key, fallback) {
+      var KEY_STATUS = 'chronos_hq_status_v2';
+      var KEY_CUSTOM_OFFERS = 'chronos_hq_custom_offers_v2';
+      var KEY_LEDGER = 'chronos_hq_ledger_v2';
+
+      function readStore(key, fallback) {
         try {
           var raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : fallback;
-        } catch (err) {
+        } catch (e) {
           return fallback;
         }
       }
 
-      function saveLocal(key, val) {
+      function writeStore(key, value) {
         try {
-          localStorage.setItem(key, JSON.stringify(val));
-        } catch (err) {}
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
       }
 
-      var approvalMap = loadLocal(STORAGE_APPROVALS, {});
-      var ledgerRows = loadLocal(STORAGE_LEDGER, []);
+      var statusOverrides = readStore(KEY_STATUS, {});
+      var customOffers = readStore(KEY_CUSTOM_OFFERS, []);
+      var ledgerEntries = readStore(KEY_LEDGER, []);
 
-      var syncEl = document.getElementById('syncTimestamp');
-      if (syncEl) {
-        syncEl.textContent = '100% Async | $0 Overhead | Last Sync: ' + (bootData.updated_at || 'Ready');
-      }
-
-      var tabs = document.querySelectorAll('.tab-btn');
-      tabs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          tabs.forEach(function (b) { b.classList.remove('active'); });
-          document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
-          btn.classList.add('active');
-          var target = document.getElementById('tab-' + btn.getAttribute('data-tab'));
-          if (target) target.classList.add('active');
+      var navTabs = document.querySelectorAll('.nav-tab');
+      navTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          navTabs.forEach(function (t) { t.classList.remove('active'); });
+          document.querySelectorAll('.view-section').forEach(function (sec) { sec.classList.remove('active'); });
+          tab.classList.add('active');
+          var targetId = tab.getAttribute('data-target');
+          var targetSec = document.getElementById(targetId);
+          if (targetSec) targetSec.classList.add('active');
         });
       });
 
-      function getAllOffers() {
-        var combined = [];
-        (bootData.approved || []).forEach(function (item) {
-          combined.push(Object.assign({}, item, { status: 'approved' }));
-        });
-        (bootData.pending || []).forEach(function (item) {
-          var override = approvalMap[item.id];
-          combined.push(Object.assign({}, item, { status: override || item.status || 'pending_approval' }));
-        });
-        return combined;
+      function getMergedOffers() {
+        var list = [];
+        var seen = {};
+        function pushItem(item, defaultStatus) {
+          var id = String(item.id || item.title || Math.random()).trim();
+          if (seen[id]) return;
+          seen[id] = true;
+          var st = statusOverrides[id] || item.status || defaultStatus;
+          list.push(Object.assign({}, item, { id: id, status: st }));
+        }
+        (bootData.approved || []).forEach(function (i) { pushItem(i, 'approved'); });
+        (bootData.pending || []).forEach(function (i) { pushItem(i, 'pending_approval'); });
+        (customOffers || []).forEach(function (i) { pushItem(i, 'approved'); });
+        return list;
       }
 
       function renderOffers() {
-        var grid = document.getElementById('offersGrid');
-        if (!grid) return;
-        grid.textContent = '';
-        var offers = getAllOffers();
+        var container = document.getElementById('offersContainer');
+        if (!container) return;
+        container.textContent = '';
+        var offers = getMergedOffers();
         var pendingCount = 0;
         var approvedCount = 0;
 
@@ -403,197 +659,334 @@
           else pendingCount += 1;
 
           var card = document.createElement('div');
-          card.className = 'card';
+          card.className = 'offer-card';
 
+          var top = document.createElement('div');
           var badge = document.createElement('span');
-          badge.className = isApproved ? 'badge badge-green' : 'badge';
-          badge.textContent = isApproved ? 'APPROVED' : 'PENDING REVIEW';
-          card.appendChild(badge);
+          badge.className = isApproved ? 'badge badge-approved' : 'badge badge-pending';
+          badge.textContent = isApproved ? 'APPROVED FOR BUILD' : 'PENDING REVIEW';
+          top.appendChild(badge);
 
-          var title = document.createElement('h3');
-          title.textContent = item.title || item.id;
-          card.appendChild(title);
+          var h3 = document.createElement('h3');
+          h3.className = 'offer-title';
+          h3.textContent = item.title || item.id;
+          top.appendChild(h3);
 
-          var price = document.createElement('div');
-          price.className = 'meta';
-          price.textContent = (item.category || 'Offer') + ' • ' + (item.price_tiers || '');
-          card.appendChild(price);
+          var meta = document.createElement('div');
+          meta.className = 'offer-meta';
+          meta.textContent = (item.category || 'Offer') + ' • ' + (item.price_tiers || '$29');
+          top.appendChild(meta);
 
-          var desc = document.createElement('p');
-          desc.className = 'meta';
-          desc.textContent = item.summary || '';
-          card.appendChild(desc);
+          var sum = document.createElement('p');
+          sum.className = 'offer-summary';
+          sum.textContent = item.summary || 'Zero-overhead digital asset or async revamp package.';
+          top.appendChild(sum);
+          card.appendChild(top);
 
-          var actions = document.createElement('div');
-          actions.className = 'card-actions';
+          var footer = document.createElement('div');
+          footer.className = 'card-footer';
 
           var toggleBtn = document.createElement('button');
-          toggleBtn.className = isApproved ? 'btn' : 'btn btn-green';
+          toggleBtn.type = 'button';
+          toggleBtn.className = isApproved ? 'btn btn-amber' : 'btn btn-green';
           toggleBtn.textContent = isApproved ? 'Move to Pending' : 'Approve Offer';
           toggleBtn.addEventListener('click', function () {
-            approvalMap[item.id] = isApproved ? 'pending_approval' : 'approved';
-            saveLocal(STORAGE_APPROVALS, approvalMap);
+            statusOverrides[item.id] = isApproved ? 'pending_approval' : 'approved';
+            writeStore(KEY_STATUS, statusOverrides);
             renderOffers();
+            showToast(isApproved ? 'Moved back to pending' : 'Offer approved');
           });
-          actions.appendChild(toggleBtn);
+          footer.appendChild(toggleBtn);
 
-          card.appendChild(actions);
-          grid.appendChild(card);
+          card.appendChild(footer);
+          container.appendChild(card);
         });
 
         var kpiP = document.getElementById('kpiPending');
         var kpiA = document.getElementById('kpiApproved');
-        var kpiH = document.getElementById('kpiHistory');
+        var kpiD = document.getElementById('kpiDrops');
         if (kpiP) kpiP.textContent = String(pendingCount);
         if (kpiA) kpiA.textContent = String(approvedCount);
-        if (kpiH) kpiH.textContent = String((bootData.history || []).length);
+        if (kpiD) kpiD.textContent = String((bootData.history || []).length);
       }
 
       function renderLedger() {
-        var tbody = document.getElementById('ledgerBody');
+        var tbody = document.getElementById('ledgerTableBody');
+        var kpiGross = document.getElementById('kpiGross');
         var kpiProfit = document.getElementById('kpiProfit');
         if (!tbody) return;
         tbody.textContent = '';
+
+        var totalGross = 0;
         var totalNet = 0;
 
-        ledgerRows.forEach(function (row, idx) {
-          var gross = parseFloat(row.gross) || 0;
-          var fees = parseFloat(row.fees) || 0;
-          var net = gross - fees;
-          totalNet += net;
+        if (!ledgerEntries.length) {
+          var emptyTr = document.createElement('tr');
+          var emptyTd = document.createElement('td');
+          emptyTd.colSpan = 7;
+          emptyTd.style.color = '#94a3b8';
+          emptyTd.textContent = 'No sales logged yet. Use the form above to record your first $0-overhead sale.';
+          emptyTr.appendChild(emptyTd);
+          tbody.appendChild(emptyTr);
+        } else {
+          ledgerEntries.forEach(function (row, index) {
+            var g = parseFloat(row.gross) || 0;
+            var f = parseFloat(row.fees) || 0;
+            var n = g - f;
+            totalGross += g;
+            totalNet += n;
 
-          var tr = document.createElement('tr');
-          [row.date, row.item, row.channel, '$' + gross.toFixed(2), '$' + fees.toFixed(2), '$' + net.toFixed(2)].forEach(function (val) {
-            var td = document.createElement('td');
-            td.textContent = val;
-            tr.appendChild(td);
+            var tr = document.createElement('tr');
+            [row.date, row.item, row.channel, '$' + g.toFixed(2), '$' + f.toFixed(2), '$' + n.toFixed(2)].forEach(function (val) {
+              var td = document.createElement('td');
+              td.textContent = val;
+              tr.appendChild(td);
+            });
+
+            var actTd = document.createElement('td');
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-danger';
+            delBtn.textContent = 'Remove';
+            delBtn.addEventListener('click', function () {
+              ledgerEntries.splice(index, 1);
+              writeStore(KEY_LEDGER, ledgerEntries);
+              renderLedger();
+              showToast('Entry removed');
+            });
+            actTd.appendChild(delBtn);
+            tr.appendChild(actTd);
+            tbody.appendChild(tr);
           });
+        }
 
-          var actionTd = document.createElement('td');
-          var delBtn = document.createElement('button');
-          delBtn.className = 'btn btn-danger';
-          delBtn.textContent = 'Delete';
-          delBtn.addEventListener('click', function () {
-            ledgerRows.splice(idx, 1);
-            saveLocal(STORAGE_LEDGER, ledgerRows);
-            renderLedger();
-          });
-          actionTd.appendChild(delBtn);
-          tr.appendChild(actionTd);
-          tbody.appendChild(tr);
-        });
-
+        if (kpiGross) kpiGross.textContent = '$' + totalGross.toFixed(2);
         if (kpiProfit) kpiProfit.textContent = '$' + totalNet.toFixed(2);
       }
 
       function renderSignals() {
-        var grid = document.getElementById('signalsGrid');
-        if (!grid) return;
-        grid.textContent = '';
+        var container = document.getElementById('signalsContainer');
+        if (!container) return;
+        container.textContent = '';
         var signals = bootData.signals || [];
         if (!signals.length) {
-          var empty = document.createElement('div');
-          empty.className = 'card';
-          empty.textContent = 'No live signals cached yet. Trigger GitHub Actions to refresh.';
-          grid.appendChild(empty);
+          var card = document.createElement('div');
+          card.className = 'offer-card';
+          card.textContent = 'No live market signals cached yet. Click "Run Cloud Build" in the top bar to fetch fresh signals.';
+          container.appendChild(card);
           return;
         }
         signals.forEach(function (sig) {
           var card = document.createElement('div');
-          card.className = 'card';
+          card.className = 'offer-card';
 
+          var top = document.createElement('div');
           var badge = document.createElement('span');
-          badge.className = 'badge';
-          badge.textContent = (sig.source || 'Signal') + ' • ' + (sig.points || 0) + ' pts';
-          card.appendChild(badge);
+          badge.className = 'badge badge-info';
+          badge.textContent = (sig.source || 'Market Signal') + ' • ' + (sig.points || 0) + ' pts';
+          top.appendChild(badge);
 
-          var h3 = document.createElement('h3');
-          h3.textContent = sig.title || '';
-          card.appendChild(h3);
+          var title = document.createElement('h3');
+          title.className = 'offer-title';
+          title.textContent = sig.title || '';
+          top.appendChild(title);
+          card.appendChild(top);
 
           if (sig.url) {
+            var footer = document.createElement('div');
+            footer.className = 'card-footer';
             var link = document.createElement('a');
-            link.className = 'btn';
+            link.className = 'btn btn-primary';
             link.href = sig.url;
             link.target = '_blank';
             link.rel = 'noopener';
-            link.textContent = 'Inspect Thread';
-            card.appendChild(link);
+            link.textContent = 'Open Signal Source';
+            footer.appendChild(link);
+            card.appendChild(footer);
           }
-          grid.appendChild(card);
+
+          container.appendChild(card);
         });
       }
 
-      var addBtn = document.getElementById('addLedgerBtn');
-      if (addBtn) {
-        addBtn.addEventListener('click', function () {
-          var itemEl = document.getElementById('entryItem');
-          var chanEl = document.getElementById('entryChannel');
-          var grossEl = document.getElementById('entryGross');
-          var feesEl = document.getElementById('entryFees');
-          var itemVal = itemEl ? itemEl.value.trim() : '';
-          if (!itemVal) return;
-          ledgerRows.unshift({
-            date: new Date().toISOString().slice(0, 10),
-            item: itemVal,
-            channel: chanEl ? chanEl.value : 'Gumroad',
-            gross: parseFloat(grossEl ? grossEl.value : '0') || 0,
-            fees: parseFloat(feesEl ? feesEl.value : '0') || 0
+      var btnAddOffer = document.getElementById('btnAddOffer');
+      if (btnAddOffer) {
+        btnAddOffer.addEventListener('click', function () {
+          var tEl = document.getElementById('newOfferTitle');
+          var cEl = document.getElementById('newOfferCat');
+          var pEl = document.getElementById('newOfferPrice');
+          var title = tEl ? tEl.value.trim() : '';
+          if (!title) {
+            showToast('Enter an offer title first');
+            return;
+          }
+          var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('offer-' + Date.now());
+          customOffers.unshift({
+            id: slug,
+            title: title,
+            category: (cEl && cEl.value.trim()) || 'Custom Async Offer',
+            price_tiers: (pEl && pEl.value.trim()) || '$95 One-Time',
+            summary: 'Added via Chronos HQ Command Center.',
+            status: 'approved'
           });
-          saveLocal(STORAGE_LEDGER, ledgerRows);
-          if (itemEl) itemEl.value = '';
-          if (grossEl) grossEl.value = '';
-          if (feesEl) feesEl.value = '';
-          renderLedger();
+          statusOverrides[slug] = 'approved';
+          writeStore(KEY_CUSTOM_OFFERS, customOffers);
+          writeStore(KEY_STATUS, statusOverrides);
+          if (tEl) tEl.value = '';
+          if (cEl) cEl.value = '';
+          if (pEl) pEl.value = '';
+          renderOffers();
+          showToast('Custom offer queued & approved');
         });
       }
 
-      var exportApprovedBtn = document.getElementById('exportApprovedBtn');
-      if (exportApprovedBtn) {
-        exportApprovedBtn.addEventListener('click', function () {
-          var approvedList = getAllOffers().filter(function (o) { return o.status === 'approved'; });
-          var blob = new Blob([JSON.stringify(approvedList, null, 2)], { type: 'application/json' });
+      var btnExportApproved = document.getElementById('btnExportApproved');
+      if (btnExportApproved) {
+        btnExportApproved.addEventListener('click', function () {
+          var approvedList = getMergedOffers().filter(function (o) { return o.status === 'approved'; });
+          var blob = new Blob([JSON.stringify(approvedList, null, 2) + '
+'], { type: 'application/json' });
           var a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
           a.download = 'approved_catalog.json';
           a.click();
+          showToast('Downloaded approved_catalog.json');
         });
       }
 
-      var resetQueueBtn = document.getElementById('resetQueueBtn');
-      if (resetQueueBtn) {
-        resetQueueBtn.addEventListener('click', function () {
-          approvalMap = {};
-          saveLocal(STORAGE_APPROVALS, approvalMap);
+      var btnResetApprovals = document.getElementById('btnResetApprovals');
+      if (btnResetApprovals) {
+        btnResetApprovals.addEventListener('click', function () {
+          statusOverrides = {};
+          customOffers = [];
+          writeStore(KEY_STATUS, statusOverrides);
+          writeStore(KEY_CUSTOM_OFFERS, customOffers);
           renderOffers();
+          showToast('Local approval overrides reset');
         });
       }
 
-      var exportCsvBtn = document.getElementById('exportCsvBtn');
-      if (exportCsvBtn) {
-        exportCsvBtn.addEventListener('click', function () {
-          var lines = ['Date,Item,Channel,Gross,Fees,Net'];
-          ledgerRows.forEach(function (r) {
+      var btnAddSale = document.getElementById('btnAddSale');
+      if (btnAddSale) {
+        btnAddSale.addEventListener('click', function () {
+          var iEl = document.getElementById('ledItem');
+          var cEl = document.getElementById('ledChannel');
+          var gEl = document.getElementById('ledGross');
+          var fEl = document.getElementById('ledFees');
+          var item = iEl ? iEl.value.trim() : '';
+          if (!item) {
+            showToast('Enter an offer or SKU name');
+            return;
+          }
+          ledgerEntries.unshift({
+            date: new Date().toISOString().slice(0, 10),
+            item: item,
+            channel: cEl ? cEl.value : 'Gumroad',
+            gross: parseFloat(gEl ? gEl.value : '0') || 0,
+            fees: parseFloat(fEl ? fEl.value : '0') || 0
+          });
+          writeStore(KEY_LEDGER, ledgerEntries);
+          if (iEl) iEl.value = '';
+          if (gEl) gEl.value = '';
+          if (fEl) fEl.value = '';
+          renderLedger();
+          showToast('Sale logged to ledger');
+        });
+      }
+
+      var btnExportCsv = document.getElementById('btnExportCsv');
+      if (btnExportCsv) {
+        btnExportCsv.addEventListener('click', function () {
+          var lines = ['Date,Offer,Channel,Gross,Fees,Net'];
+          ledgerEntries.forEach(function (r) {
             var g = parseFloat(r.gross) || 0;
             var f = parseFloat(r.fees) || 0;
             var n = g - f;
-            lines.push([r.date, '"' + String(r.item).replace(/"/g, '""') + '"', '"' + String(r.channel) + '"', g.toFixed(2), f.toFixed(2), n.toFixed(2)].join(','));
+            lines.push([
+              r.date,
+              '"' + String(r.item).replace(/"/g, '""') + '"',
+              '"' + String(r.channel).replace(/"/g, '""') + '"',
+              g.toFixed(2),
+              f.toFixed(2),
+              n.toFixed(2)
+            ].join(','));
           });
           var blob = new Blob([lines.join('
-')], { type: 'text/csv' });
+') + '
+'], { type: 'text/csv' });
           var a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
           a.download = 'chronos_profit_ledger.csv';
           a.click();
+          showToast('Exported CSV ledger');
         });
       }
 
-      var clearLedgerBtn = document.getElementById('clearLedgerBtn');
-      if (clearLedgerBtn) {
-        clearLedgerBtn.addEventListener('click', function () {
-          ledgerRows = [];
-          saveLocal(STORAGE_LEDGER, ledgerRows);
+      var btnClearLedger = document.getElementById('btnClearLedger');
+      if (btnClearLedger) {
+        btnClearLedger.addEventListener('click', function () {
+          ledgerEntries = [];
+          writeStore(KEY_LEDGER, ledgerEntries);
           renderLedger();
+          showToast('Ledger cleared');
+        });
+      }
+
+      var btnGenMessage = document.getElementById('btnGenMessage');
+      if (btnGenMessage) {
+        btnGenMessage.addEventListener('click', function () {
+          var biz = (document.getElementById('dispBiz').value || 'your business').trim();
+          var url = (document.getElementById('dispUrl').value || 'https://wraithline-labs.github.io/').trim();
+          var tpl = document.getElementById('dispTemplate').value;
+          var checkout = (bootData.urls && bootData.urls.gumroad_service) || 'https://strumcraft4.gumroad.com/l/nzxyc';
+          var text = '';
+          if (tpl === 'audit') {
+            text = 'Hi ' + biz + ' team,
+
+We built an isolated mobile-first + AI Search (AEO) sandbox preview for ' + biz + ' so you can see how faster load times, tap-to-text/book CTAs, and llms.txt schema look before changing your live site:
+' + url + '
+
+100% async delivery (zero phone calls needed). Tiers are $45 Basic / $95 Standard / $185 Premium at: ' + checkout + '
+
+— Wraithline Labs';
+          } else if (tpl === 'delivery') {
+            text = 'Hi ' + biz + ',
+
+Your isolated mobile & AI Search revamp package is live and ready for handoff:
+' + url + '
+
+Everything is self-contained with zero ongoing software bloat. If you want hands-off monthly schema updates and uptime checks, our No-Touch Care plan ($29-$79/mo) is available anytime via text or email.
+
+— Wraithline Labs';
+          } else {
+            text = 'Hi ' + biz + ',
+
+Monthly async check-in: we verified your mobile speed, schema markup, and llms.txt indexing for ' + url + '. Reply to this message with any new offers, photos, or hours you want updated this month—no calls required.
+
+— Wraithline Labs';
+          }
+          var outBox = document.getElementById('dispatchOutput');
+          if (outBox) outBox.textContent = text;
+          var mailLink = document.getElementById('btnMailtoDispatch');
+          if (mailLink) {
+            mailLink.href = 'mailto:?subject=' + encodeURIComponent('Async Mobile & AI Search Preview for ' + biz) + '&body=' + encodeURIComponent(text);
+          }
+          showToast('Async script generated');
+        });
+      }
+
+      var btnCopyDispatch = document.getElementById('btnCopyDispatch');
+      if (btnCopyDispatch) {
+        btnCopyDispatch.addEventListener('click', function () {
+          var outBox = document.getElementById('dispatchOutput');
+          var text = outBox ? outBox.textContent : '';
+          if (navigator.clipboard && text) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast('Copied script to clipboard');
+            }).catch(function () {
+              showToast('Select and copy text manually');
+            });
+          }
         });
       }
 

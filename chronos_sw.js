@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chronos-hq-v2';
+const CACHE_NAME = 'chronos-hq-v3';
 const CORE_ASSETS = [
   './command_center.html',
   './chronos_manifest.webmanifest',
