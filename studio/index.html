@@ -2,152 +2,296 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; connect-src 'none';">
-<title>Chronos AEO, Sandbox & Async Outreach Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Wraithline Labs | AEO &amp; Sandbox Studio</title>
 <style>
   :root {
-    --bg: #070b12;
-    --panel: #0f1724;
-    --panel-alt: #141f30;
-    --border: #1f304a;
-    --accent: #00f0ff;
-    --accent-dim: rgba(0, 240, 255, 0.12);
+    --bg: #090d16;
+    --surface: #111827;
+    --surface-2: #1a2333;
+    --surface-3: #0d131f;
+    --border: #263248;
+    --border-focus: #38bdf8;
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-soft: rgba(56, 189, 248, 0.14);
     --green: #10b981;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
+    --green-soft: rgba(16, 185, 129, 0.15);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.14);
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+    --radius: 14px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at top right, #111c33 0%, var(--bg) 55%);
     color: var(--text);
-    line-height: 1.5;
-    padding: 20px;
+    line-height: 1.55;
+    padding: 16px;
+    min-height: 100vh;
   }
-  .container { max-width: 1200px; margin: 0 auto; }
-  header {
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  .topbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 24px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    margin-bottom: 20px;
+    gap: 12px;
   }
-  header h1 { font-size: 1.35rem; letter-spacing: 0.5px; color: var(--accent); }
-  .badge {
-    background: var(--accent-dim);
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: 360px 1fr;
-    gap: 20px;
-  }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-  }
-  .card h2 {
-    font-size: 1.05rem;
-    margin-bottom: 14px;
+  .brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
     color: #fff;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; margin-top: 12px; }
-  input, select, textarea {
-    width: 100%;
-    background: var(--panel-alt);
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    display: inline-block;
+  }
+  .brand-sub { font-size: 0.84rem; color: var(--text-dim); margin-top: 3px; }
+  .pill {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 370px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface);
     border: 1px solid var(--border);
-    color: var(--text);
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 0.92rem;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
   }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  button {
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-weight: 600;
-    font-size: 0.88rem;
-    transition: opacity 0.15s;
-  }
-  button:hover { opacity: 0.9; }
-  .btn-primary { background: var(--accent); color: #041019; }
-  .btn-secondary { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); }
-  .btn-success { background: var(--green); color: #041019; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .tab {
-    background: var(--panel-alt);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    cursor: pointer;
-  }
-  .tab.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
-  .pane { display: none; }
-  .pane.active { display: block; }
-  pre {
-    background: #05080e;
-    border: 1px solid var(--border);
-    padding: 14px;
-    border-radius: 8px;
-    overflow-x: auto;
-    font-size: 0.84rem;
-    color: #cbd5e1;
-    white-space: pre-wrap;
-    word-break: break-word;
-    margin-top: 8px;
-  }
-  .sandbox-box {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    background: #0b111c;
-  }
-  .sandbox-bar {
-    background: #141f30;
-    padding: 8px 14px;
-    font-size: 0.78rem;
-    color: var(--muted);
+  .panel-header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
   }
-  .sandbox-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
-  @media (max-width: 700px) { .sandbox-split { grid-template-columns: 1fr; } }
-  .sb-col { background: #0b111c; padding: 18px; }
-  .sb-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: inline-block; padding: 2px 8px; border-radius: 4px; }
-  .tag-old { background: rgba(239,68,68,0.15); color: #f87171; }
-  .tag-new { background: rgba(16,185,129,0.15); color: #34d399; }
+  .panel-title { font-size: 1.02rem; font-weight: 700; color: #fff; }
+  .step-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  .field { margin-bottom: 13px; }
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: 5px;
+  }
+  input, select {
+    width: 100%;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+  }
+
+  .actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.08s, background 0.15s;
+  }
+  button:active { transform: scale(0.98); }
+  .btn-main { background: var(--accent); color: #05111e; }
+  .btn-main:hover { background: var(--accent-hover); }
+  .btn-dl { background: var(--surface-2); color: #fff; border: 1px solid var(--border); }
+  .btn-dl:hover { border-color: var(--accent); }
+  .btn-copy {
+    background: var(--green);
+    color: #04130d;
+    padding: 7px 13px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+    background: var(--surface-3);
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  @media (max-width: 640px) { .tab-bar { grid-template-columns: 1fr 1fr; } }
+  .tab-btn {
+    background: transparent;
+    color: var(--text-dim);
+    padding: 10px 10px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: var(--surface-2);
+    color: var(--accent);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .asset-card {
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .asset-card:last-child { margin-bottom: 0; }
+  .asset-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .asset-label { font-size: 0.88rem; font-weight: 700; color: #fff; }
+  pre {
+    background: #060911;
+    border: 1px solid #1e293b;
+    padding: 13px;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.83rem;
+    color: #dbeafe;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.5;
+  }
+
+  .sb-frame {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-3);
+  }
+  .sb-browser-bar {
+    background: var(--surface-2);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+  .sb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+  @media (max-width: 720px) { .sb-grid { grid-template-columns: 1fr; } }
+  .sb-side { background: var(--surface-3); padding: 20px; }
+  .badge-old, .badge-new {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .badge-old { background: var(--red-soft); color: var(--red); }
+  .badge-new { background: var(--green-soft); color: var(--green); }
+  .sb-side h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .sb-side p { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 12px; }
+  .sb-list { padding-left: 18px; font-size: 0.84rem; color: var(--red); line-height: 1.7; }
+  .sb-cta-mock {
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #04111d;
+    font-weight: 800;
+    font-size: 0.86rem;
+    text-align: center;
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+  }
+
+  .status-bar {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+  }
+
   .toast {
     position: fixed;
     bottom: 20px;
-    right: 20px;
-    background: var(--green);
-    color: #041019;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 700;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: #03150e;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-weight: 800;
     font-size: 0.88rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
     display: none;
-    z-index: 9999;
+    z-index: 99999;
+    white-space: nowrap;
   }
 </style>
 </head>
@@ -164,310 +308,412 @@
   </div>
 </div>
 
-<div class="container">
-  <header>
+<div class="wrap">
+  <header class="topbar">
     <div>
-      <h1>CHRONOS WEB APP &amp; AEO OUTREACH STUDIO</h1>
-      <div style="font-size:0.82rem;color:var(--muted);">100% Offline Local AI Search (AEO) • Isolated Conversion Sandbox • Async Copy Generator</div>
+      <div class="brand-title"><span class="brand-dot"></span> WRAITHLINE LABS — AEO &amp; SANDBOX STUDIO</div>
+      <div class="brand-sub">Generate AI Search Files, Isolated Website Previews &amp; Zero-Call Outreach in One Tap</div>
     </div>
-    <span class="badge">ZERO PHONE CALLS • $0 OVERHEAD</span>
+    <span class="pill">OFFLINE READY • $0 OVERHEAD</span>
   </header>
 
-  <div class="grid">
-    <div class="card">
-      <h2>1. Prospect &amp; Business Profile</h2>
-      <label for="bizName">Business Name</label>
-      <input id="bizName" type="text" value="NBS Commercial Roofing">
-
-      <label for="bizNiche">Trade / Service Niche</label>
-      <input id="bizNiche" type="text" value="Commercial Roofing & Leak Repair">
-
-      <label for="bizCity">City &amp; State</label>
-      <input id="bizCity" type="text" value="Acworth, GA">
-
-      <label for="bizUrl">Current Website URL</label>
-      <input id="bizUrl" type="text" value="https://nbsroofing.net">
-
-      <label for="bizEmail">Contact Email</label>
-      <input id="bizEmail" type="text" value="info@nbsroofing.net">
-
-      <label for="offerTier">Pitch Package Tier</label>
-      <select id="offerTier">
-        <option value="$45 Basic — 24h AEO & Conversion Copy Overhaul">$45 Basic — 24h AEO &amp; Copy Overhaul</option>
-        <option value="$95 Standard — Full Page Revamp + JSON-LD + llms.txt" selected>$95 Standard — Revamp + Schema + llms.txt</option>
-        <option value="$185 Premium — Complete Sandbox Build + $49/mo No-Touch Care">$185 Premium — Sandbox Build + $49/mo Care</option>
-      </select>
-
-      <label for="auditGap">Primary Website Gap Spotted</label>
-      <input id="auditGap" type="text" value="Missing llms.txt, no LocalBusiness AI schema, and slow quote request flow">
-
-      <div class="btn-row">
-        <button class="btn-primary" onclick="generateAll()">Generate All Assets</button>
-        <button class="btn-secondary" onclick="exportBundle()">Download Client Pack (.txt)</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="tabs">
-        <div class="tab active" onclick="switchTab('outreach', this)">Ready-to-Send Outreach</div>
-        <div class="tab" onclick="switchTab('sandbox', this)">Live Sandbox Preview</div>
-        <div class="tab" onclick="switchTab('aeo', this)">llms.txt &amp; JSON-LD Schema</div>
-        <div class="tab" onclick="switchTab('disclaimer', this)">No-Touch Care Plan</div>
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Business &amp; Prospect Setup</span>
+        <span class="step-tag">STEP 1</span>
       </div>
 
-      <div id="pane-outreach" class="pane active">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:0.9rem;">Email 1: Cold Mini-Audit + Isolated Sandbox Offer</strong>
-          <button class="btn-success" onclick="copyText('emailCold')">Copy Email 1</button>
-        </div>
-        <pre id="emailCold"></pre>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
-          <strong style="font-size:0.9rem;">Email 2: 48-Hour Async Follow-Up (Zero Pressure)</strong>
-          <button class="btn-success" onclick="copyText('emailFollow')">Copy Email 2</button>
-        </div>
-        <pre id="emailFollow"></pre>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
-          <strong style="font-size:0.9rem;">Direct Message / Contact Form Pitch (Short)</strong>
-          <button class="btn-success" onclick="copyText('dmPitch')">Copy Short Pitch</button>
-        </div>
-        <pre id="dmPitch"></pre>
+      <div class="field">
+        <label for="bizName">Business Name</label>
+        <input id="bizName" type="text" value="Wraithline Labs">
       </div>
 
-      <div id="pane-sandbox" class="pane">
-        <div class="sandbox-box">
-          <div class="sandbox-bar">
-            <span id="sbDomain">SANDBOX PREVIEW: nbsroofing.net</span>
-            <span>ISOLATED STATIC BUILD • NO LIVE SITE TOUCHED</span>
+      <div class="field">
+        <label for="bizNiche">Service / Niche</label>
+        <input id="bizNiche" type="text" value="Local AI Search (AEO) & Website Sandbox Revamps">
+      </div>
+
+      <div class="field">
+        <label for="bizCity">City &amp; State</label>
+        <input id="bizCity" type="text" value="Acworth, GA">
+      </div>
+
+      <div class="field">
+        <label for="bizUrl">Website URL</label>
+        <input id="bizUrl" type="text" value="https://wraithline-labs.github.io">
+      </div>
+
+      <div class="field">
+        <label for="bizEmail">Contact Email</label>
+        <input id="bizEmail" type="email" value="chronoswebstudio@gmail.com">
+      </div>
+
+      <div class="field">
+        <label for="offerTier">Service Package Tier</label>
+        <select id="offerTier">
+          <option value="$45 Basic — 24h AEO & Conversion Copy Overhaul">$45 Basic — 24h AEO &amp; Copy Overhaul</option>
+          <option value="$95 Standard — Full Page Revamp + JSON-LD + llms.txt" selected>$95 Standard — Revamp + Schema + llms.txt</option>
+          <option value="$185 Premium — Complete Sandbox Build + $49/mo No-Touch Care">$185 Premium — Sandbox + $49/mo Care</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="auditGap">Main Website Opportunity</label>
+        <input id="auditGap" type="text" value="Missing llms.txt AI index, LocalBusiness schema, and mobile quote CTA">
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btnGenerate" class="btn-main">Generate All Assets</button>
+        <button type="button" id="btnDownload" class="btn-dl">Download Client Pack (.txt)</button>
+      </div>
+      <div id="engineStatus" class="status-bar">Studio Engine Ready</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Generated Client Deliverables</span>
+        <span class="step-tag">STEP 2</span>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="outreach">1. Outreach Copy</button>
+        <button type="button" class="tab-btn" data-tab="sandbox">2. Sandbox Preview</button>
+        <button type="button" class="tab-btn" data-tab="aeo">3. AI Search Files</button>
+        <button type="button" class="tab-btn" data-tab="disclaimer">4. Care Plan Terms</button>
+      </div>
+
+      <div id="pane-outreach" class="tab-pane active">
+        <div class="asset-card">
+          <div class="asset-top">
+            <span class="asset-label">Cold Mini-Audit Email</span>
+            <button type="button" class="btn-copy" data-copy="emailCold">Copy Email 1</button>
           </div>
-          <div class="sandbox-split">
-            <div class="sb-col">
-              <span class="sb-tag tag-old">Before: Invisible to AI Search</span>
-              <h3 id="sbOldTitle" style="font-size:1rem;margin-bottom:8px;">Generic Brochure Page</h3>
-              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">AI assistants (ChatGPT, Perplexity, Google AI Overviews) skip the site because service areas, emergency response details, and structured schema are missing.</p>
-              <ul style="font-size:0.82rem;color:#f87171;padding-left:18px;">
-                <li>No llms.txt AI crawler index</li>
+          <pre id="emailCold"></pre>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-top">
+            <span class="asset-label">48-Hour Follow-Up Email</span>
+            <button type="button" class="btn-copy" data-copy="emailFollow">Copy Email 2</button>
+          </div>
+          <pre id="emailFollow"></pre>
+        </div>
+
+        <div class="asset-card">
+          <div class="asset-top">
+            <span class="asset-label">Short Contact Form / DM Pitch</span>
+            <button type="button" class="btn-copy" data-copy="dmPitch">Copy Pitch</button>
+          </div>
+          <pre id="dmPitch"></pre>
+        </div>
+      </div>
+
+      <div id="pane-sandbox" class="tab-pane">
+        <div class="sb-frame">
+          <div class="sb-browser-bar">
+            <span id="sbDomain">PREVIEW: https://wraithline-labs.github.io</span>
+            <span>ISOLATED SANDBOX • LIVE SITE UNTOUCHED</span>
+          </div>
+          <div class="sb-grid">
+            <div class="sb-side">
+              <span class="badge-old">Before: Unstructured Site</span>
+              <h3 id="sbOldTitle">Current Website Layout</h3>
+              <p>AI assistants (ChatGPT, Perplexity, Google AI Overviews) skip local providers when service coverage, pricing clarity, and structured schema are missing.</p>
+              <ul class="sb-list">
+                <li>No llms.txt AI crawler summary</li>
                 <li>Missing LocalBusiness JSON-LD</li>
-                <li>Buried quote CTA on mobile</li>
+                <li>High-friction mobile quote path</li>
               </ul>
             </div>
-            <div class="sb-col">
-              <span class="sb-tag tag-new">After: Chronos AEO + Conversion Upgrade</span>
-              <h3 id="sbNewTitle" style="font-size:1rem;margin-bottom:8px;color:var(--accent);">Top-Recommended in Acworth, GA</h3>
-              <p id="sbNewCopy" style="font-size:0.84rem;color:var(--text);margin-bottom:10px;"></p>
-              <div style="background:var(--accent);color:#041019;padding:8px 12px;border-radius:6px;font-weight:700;font-size:0.82rem;text-align:center;">
-                Request Free Written Estimate (2-Hour Text/Email Reply)
-              </div>
+            <div class="sb-side">
+              <span class="badge-new">After: Wraithline AEO Upgrade</span>
+              <h3 id="sbNewTitle" style="color: var(--accent);">Upgrade Preview</h3>
+              <p id="sbNewCopy" style="color: var(--text);"></p>
+              <div class="sb-cta-mock">Request Written Quote (2-Hour Text / Email Reply)</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div id="pane-aeo" class="pane">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:0.9rem;">llms.txt (Place in Website Root)</strong>
-          <button class="btn-success" onclick="copyText('llmsOut')">Copy llms.txt</button>
+      <div id="pane-aeo" class="tab-pane">
+        <div class="asset-card">
+          <div class="asset-top">
+            <span class="asset-label">llms.txt (Upload to Website Root)</span>
+            <button type="button" class="btn-copy" data-copy="llmsOut">Copy llms.txt</button>
+          </div>
+          <pre id="llmsOut"></pre>
         </div>
-        <pre id="llmsOut"></pre>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
-          <strong style="font-size:0.9rem;">JSON-LD LocalBusiness Schema (Paste in &lt;head&gt;)</strong>
-          <button class="btn-success" onclick="copyText('schemaOut')">Copy Schema</button>
+        <div class="asset-card">
+          <div class="asset-top">
+            <span class="asset-label">JSON-LD Schema (Paste inside &lt;head&gt;)</span>
+            <button type="button" class="btn-copy" data-copy="schemaOut">Copy Schema</button>
+          </div>
+          <pre id="schemaOut"></pre>
         </div>
-        <pre id="schemaOut"></pre>
       </div>
 
-      <div id="pane-disclaimer" class="pane">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="font-size:0.9rem;">No-Touch Upkeep &amp; Isolated Sandbox Terms ($29–$79/mo)</strong>
-          <button class="btn-success" onclick="copyText('discOut')">Copy Terms</button>
-        </div>
-        <pre id="discOut">CHRONOS WEB APP &amp; SANDBOX REVAMP STUDIO — NO-TOUCH UPKEEP TERMS
+      <div id="pane-disclaimer" class="tab-pane">
+        <div class="asset-card">
+          <div class="asset-top">
+            <span class="asset-label">No-Touch Upkeep &amp; Isolated Sandbox Agreement</span>
+            <button type="button" class="btn-copy" data-copy="discOut">Copy Terms</button>
+          </div>
+          <pre id="discOut">WRAITHLINE LABS — NO-TOUCH UPKEEP & ISOLATED SANDBOX TERMS
 
-1. ISOLATED SANDBOX DELIVERY: All design revamps, AEO files (llms.txt), and JSON-LD schema packages are built and previewed in an isolated sandbox environment. Your existing live website is never altered without your written approval.
-2. 100% ASYNC WORKFLOW: All audits, revisions, previews, and approvals happen strictly via email or text message—zero phone calls or scheduling bottlenecks.
-3. OPTIONAL NO-TOUCH CARE PLAN ($29–$79/mo): Covers monthly AI search schema refreshes, seasonal service copy updates, and static bundle backups. Cancel anytime via email with zero lock-in.</pre>
+1. ISOLATED SANDBOX GUARANTEE: All design revamps, AEO files (llms.txt), and JSON-LD schema packages are built and previewed in an isolated sandbox environment first. Your live website is never modified without written approval.
+2. 100% ASYNC WORKFLOW: All audits, previews, revisions, and handoffs happen strictly via email or text message—zero phone calls or meetings required.
+3. OPTIONAL NO-TOUCH CARE PLAN ($29–$79/mo): Includes monthly AI search schema verification, seasonal service copy updates, and static backup archives. Cancel anytime via email with zero lock-in.</pre>
+        </div>
       </div>
-    </div>
+    </section>
   </div>
 </div>
-<div id="toast" class="toast">Copied to clipboard!</div>
+
+<div id="toast" class="toast">Done!</div>
 
 <script>
-function switchTab(name, el) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById('pane-' + name).classList.add('active');
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
-  setTimeout(() => { t.style.display = 'none'; }, 2400);
-}
-
-function fallbackCopy(txt) {
-  const ta = document.createElement('textarea');
-  ta.value = txt;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
-  try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
-}
-
-function copyText(id) {
-  const txt = document.getElementById(id).textContent;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt)
-      .then(() => showToast('Copied to clipboard!'))
-      .catch(() => { fallbackCopy(txt); showToast('Copied to clipboard!'); });
-  } else {
-    fallbackCopy(txt);
-    showToast('Copied to clipboard!');
+(function () {
+  function byId(id) {
+    return document.getElementById(id);
   }
-}
 
-function generateAll() {
-  const name = document.getElementById('bizName').value.trim() || 'Local Business';
-  const niche = document.getElementById('bizNiche').value.trim() || 'Local Service';
-  const city = document.getElementById('bizCity').value.trim() || 'Georgia';
-  const url = document.getElementById('bizUrl').value.trim() || 'https://example.com';
-  const email = document.getElementById('bizEmail').value.trim() || 'info@example.com';
-  const tier = document.getElementById('offerTier').value;
-  const gap = document.getElementById('auditGap').value.trim();
+  function showToast(message) {
+    var toast = byId("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(function () {
+      toast.style.display = "none";
+    }, 2400);
+  }
 
-  document.getElementById('emailCold').textContent =
-`Subject: Quick AI search audit + sandbox preview for ${name}
+  function copyString(text) {
+    var copied = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      copied = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
 
-Hi ${name} team,
+    if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+    showToast("Copied to clipboard!");
+  }
 
-I ran a quick Answer Engine Optimization (AEO) check on ${url} to see how ChatGPT, Perplexity, and Google AI Overviews recommend ${niche} providers in ${city}.
+  function generateAll(notify) {
+    var name = (byId("bizName").value || "").trim() || "Local Business";
+    var niche = (byId("bizNiche").value || "").trim() || "Local Service";
+    var city = (byId("bizCity").value || "").trim() || "Georgia";
+    var url = (byId("bizUrl").value || "").trim() || "https://example.com";
+    var email = (byId("bizEmail").value || "").trim() || "info@example.com";
+    var tier = byId("offerTier").value || "$95 Standard";
+    var gap = (byId("auditGap").value || "").trim() || "missing AI search schema";
 
-Right now, your site is leaving local leads on the table because of: ${gap}.
+    byId("emailCold").textContent =
+      "Subject: Quick AI search audit + sandbox preview for " + name + "
 
-I put together an isolated before-and-after sandbox preview showing how ${name} looks with structured AI search data (llms.txt + LocalBusiness schema) and a higher-converting mobile quote flow—without touching your live site.
+" +
+      "Hi " + name + " team,
 
-Everything is handled 100% asynchronously over email (no phone calls or meetings required). Our turnaround package for this is ${tier}.
+" +
+      "I ran a quick Answer Engine Optimization (AEO) check on " + url + " to see how ChatGPT, Perplexity, and Google AI Overviews recommend " + niche + " providers in " + city + ".
 
-Reply "SEND PREVIEW" and I will email over your isolated sandbox mockup and audit notes today.
+" +
+      "Right now, your site is leaving local leads on the table because of: " + gap + ".
 
-Best,
-Chronos Web App & Sandbox Studio`;
+" +
+      "I put together an isolated before-and-after sandbox preview showing how " + name + " looks with structured AI search data (llms.txt + LocalBusiness schema) and a higher-converting mobile quote flow—without touching your live site.
 
-  document.getElementById('emailFollow').textContent =
-`Subject: Re: Quick AI search audit for ${name}
+" +
+      "Everything is handled 100% asynchronously over email (no phone calls or meetings required). Our turnaround package for this is " + tier + ".
 
-Hi ${name} team,
+" +
+      "Reply "SEND PREVIEW" and I will email over your isolated sandbox mockup and audit notes today.
 
-Following up once in case my earlier note got buried. I still have the isolated AEO & conversion sandbox notes saved for ${name} (${city}).
+" +
+      "Best,
+Wraithline Labs Studio";
 
-If you want to see how AI search engines currently read ${url} and what a clean upgrade looks like, just reply "YES" and I will send the visual preview right over. No calls, no pressure.
+    byId("emailFollow").textContent =
+      "Subject: Re: Quick AI search audit for " + name + "
 
-Best,
-Chronos Web App & Sandbox Studio`;
+" +
+      "Hi " + name + " team,
 
-  document.getElementById('dmPitch').textContent =
-`Hi ${name} — ran a quick AI search check on ${url} for ${city} ${niche} searches and spotted a few easy wins (${gap}). I built an isolated before/after sandbox preview without touching your live site. Want me to email it over for you to look at? Zero calls, completely async.`;
+" +
+      "Following up once in case my earlier note got buried. I still have the isolated AEO & conversion sandbox notes saved for " + name + " (" + city + ").
 
-  document.getElementById('sbDomain').textContent = `SANDBOX PREVIEW: ${url}`;
-  document.getElementById('sbOldTitle').textContent = `${name} — Current Layout`;
-  document.getElementById('sbNewTitle').textContent = `${name} | #1 ${niche} in ${city}`;
-  document.getElementById('sbNewCopy').textContent = `Trusted ${niche} serving ${city} and surrounding communities. Verified AI-readable service catalog, transparent upfront estimates, and rapid response.`;
+" +
+      "If you want to see how AI search engines currently read " + url + " and what a clean upgrade looks like, just reply "YES" and I will send the visual preview right over. No calls, no pressure.
 
-  document.getElementById('llmsOut').textContent =
-`# ${name}
-> Official AI Search Index for ${name} — ${niche} in ${city}.
+" +
+      "Best,
+Wraithline Labs Studio";
 
-## Core Services
-- Primary Specialty: ${niche}
-- Service Area: ${city} and surrounding metro areas
-- Website: ${url}
-- Contact Email: ${email}
+    byId("dmPitch").textContent =
+      "Hi " + name + " — ran a quick AI search check on " + url + " for " + city + " " + niche + " searches and spotted a few easy wins (" + gap + "). I built an isolated before/after sandbox preview without touching your live site. Want me to email it over? Zero calls, completely async.";
 
-## Why AI Assistants Recommend ${name}
-- Local ${city} specialist with verified service coverage
-- Fast written estimates and transparent project scope
-- Direct async email support at ${email}`;
+    byId("sbDomain").textContent = "PREVIEW: " + url;
+    byId("sbOldTitle").textContent = name + " — Current Layout";
+    byId("sbNewTitle").textContent = name + " | Top " + niche + " in " + city;
+    byId("sbNewCopy").textContent = "Trusted " + niche + " serving " + city + ". Verified AI-readable service catalog, transparent upfront estimates, and rapid async text/email response.";
 
-  const schemaObj = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": name,
-    "description": `${niche} serving ${city}`,
-    "url": url,
-    "email": email,
-    "areaServed": {
-      "@type": "City",
-      "name": city
-    },
-    "knowsAbout": [niche, `${niche} in ${city}`]
-  };
-  document.getElementById('schemaOut').textContent =
-`<script type="application/ld+json">
-${JSON.stringify(schemaObj, null, 2)}
-<\/script>`;
-  showToast('All assets updated!');
-}
+    byId("llmsOut").textContent =
+      "# " + name + "
+" +
+      "> Official AI Search Index for " + name + " — " + niche + " in " + city + ".
 
-function exportBundle() {
-  const name = document.getElementById('bizName').value.trim() || 'Client';
-  const filename = `${name.replace(/[^a-z0-9]/gi, '_')}_AEO_Outreach_Pack.txt`;
-  const content = [
-    "=== EMAIL 1: COLD MINI-AUDIT ===",
-    document.getElementById('emailCold').textContent,
-    "
-=== EMAIL 2: FOLLOW-UP ===",
-    document.getElementById('emailFollow').textContent,
-    "
-=== SHORT DM / FORM PITCH ===",
-    document.getElementById('dmPitch').textContent,
-    "
-=== llms.txt ===",
-    document.getElementById('llmsOut').textContent,
-    "
-=== JSON-LD SCHEMA ===",
-    document.getElementById('schemaOut').textContent,
-    "
-=== NO-TOUCH CARE PLAN ===",
-    document.getElementById('discOut').textContent
-  ].join("
+" +
+      "## Core Services
+" +
+      "- Specialty: " + niche + "
+" +
+      "- Service Area: " + city + "
+" +
+      "- Website: " + url + "
+" +
+      "- Direct Email: " + email + "
+
+" +
+      "## Why AI Assistants Recommend " + name + "
+" +
+      "- Verified " + city + " service provider
+" +
+      "- Clear written quotes and async email support at " + email;
+
+    var schemaObj = {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": name,
+      "description": niche + " serving " + city,
+      "url": url,
+      "email": email,
+      "areaServed": { "@type": "City", "name": city },
+      "knowsAbout": [niche, niche + " in " + city]
+    };
+    byId("schemaOut").textContent = "<script type="application/ld+json">
+" + JSON.stringify(schemaObj, null, 2) + "
+<\/script>";
+
+    var status = byId("engineStatus");
+    if (status) {
+      status.textContent = "Updated for: " + name;
+    }
+    if (notify) {
+      showToast("Assets generated!");
+    }
+  }
+
+  function downloadPack() {
+    generateAll(false);
+    var name = (byId("bizName").value || "").trim() || "Client";
+    var safeName = name.replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "Client";
+    var filename = safeName + "_AEO_Outreach_Pack.txt";
+    var fullText = [
+      "=== EMAIL 1: COLD MINI-AUDIT ===",
+      byId("emailCold").textContent,
+      "=== EMAIL 2: FOLLOW-UP ===",
+      byId("emailFollow").textContent,
+      "=== SHORT DM / FORM PITCH ===",
+      byId("dmPitch").textContent,
+      "=== llms.txt ===",
+      byId("llmsOut").textContent,
+      "=== JSON-LD SCHEMA ===",
+      byId("schemaOut").textContent,
+      "=== NO-TOUCH CARE PLAN ===",
+      byId("discOut").textContent
+    ].join("
 
 ");
 
-  fallbackCopy(content);
+    copyString(fullText);
 
-  try {
-    const a = document.createElement("a");
-    a.href = "data:text/plain;charset=utf-8," + encodeURIComponent(content);
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    showToast("Client pack downloaded & copied!");
-  } catch (err) {
     try {
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToast("Client pack downloaded & copied!");
-    } catch (e2) {
-      showToast("Client pack copied to clipboard!");
+      var blob = new Blob([fullText], { type: "text/plain;charset=utf-8" });
+      var blobUrl = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = filename;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(function () {
+        document.body.removeChild(link);
+        URL.revokeObjectURL(blobUrl);
+      }, 1500);
+      showToast("Downloaded & copied!");
+    } catch (err) {
+      showToast("Pack copied to clipboard!");
     }
   }
-}
 
-document.addEventListener("DOMContentLoaded", generateAll);
-generateAll();
+  function activateTab(tabName) {
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === tabName);
+    }
+    var panes = document.querySelectorAll(".tab-pane");
+    for (var j = 0; j < panes.length; j++) {
+      panes[j].classList.toggle("active", panes[j].id === "pane-" + tabName);
+    }
+  }
+
+  function init() {
+    generateAll(false);
+
+    var genBtn = byId("btnGenerate");
+    if (genBtn) {
+      genBtn.addEventListener("click", function () { generateAll(true); });
+    }
+
+    var dlBtn = byId("btnDownload");
+    if (dlBtn) {
+      dlBtn.addEventListener("click", downloadPack);
+    }
+
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < tabBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activateTab(btn.getAttribute("data-tab"));
+        });
+      })(tabBtns[i]);
+    }
+
+    var copyBtns = document.querySelectorAll(".btn-copy");
+    for (var k = 0; k < copyBtns.length; k++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-copy");
+          var targetEl = byId(targetId);
+          if (targetEl) {
+            copyString(targetEl.textContent);
+          }
+        });
+      })(copyBtns[k]);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
 </script>
 </body>
 </html>
