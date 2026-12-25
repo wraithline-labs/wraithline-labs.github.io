@@ -1,77 +1,21 @@
 # Wraithline Labs
 
-> 100% async mobile website revamps, isolated sandbox previews, and AI search readiness for local service businesses ($45–$185 flat tiers).
+> Offline HTML5 OBS browser-source widgets, streamer planners, and gamer loadout tools ($9–$29 one-time), plus async website sandbox revamps ($45–$185).
 
 ## Core Links
 - Homepage: https://wraithline-labs.github.io/
-- Direct Service Checkout ($45 Basic / $95 Standard / $185 Premium): https://strumcraft4.gumroad.com/l/nzxyc
-- Gumroad Digital Storefront: https://strumcraft4.gumroad.com
-- Printify Studio Merch Catalog: https://wraithline-labs.printify.me
-- Async Email Intake: chronoswebstudio@gmail.com
+- Gumroad Creator Storefront: https://strumcraft4.gumroad.com
+- Direct Async Sandbox Revamp ($45 Basic / $95 Standard / $185 Premium): https://strumcraft4.gumroad.com/l/nzxyc
+- Printify Studio Merch: https://wraithline-labs.printify.me
+- Async Email Support: chronoswebstudio@gmail.com
 
-## Async Sandbox Revamp Tiers
+## 3 Gamer & Streamer Product Tracks
+- OBS Browser-Source Widgets ($9): Zero-latency dark-mode and chroma-key HTML5 stream overlays, sub/follower goal bars, and session timers that run locally in OBS Studio. (https://wraithline-labs.github.io/tracks/obs-browser-widgets.html)
+- Streamer & Creator Planners ($19): Run-of-show segment timers, pre-stream checklists, YouTube Shorts/TikTok clip loggers, and sponsorship/RPM calculators. (https://wraithline-labs.github.io/tracks/streamer-creator-planners.html)
+- Gamer Loadout & Build Labs ($29): Interactive FPS eDPI/sensitivity converters, weapon loadout comparators, and frame-data/DPS calculators with shareable JSON presets. (https://wraithline-labs.github.io/tracks/gamer-loadout-labs.html)
+
+## Async Sandbox Revamp Service Tiers
 - Basic Sandbox Audit & Speed Patch ($45): Isolated mobile layout + AI search readiness preview in 24–48 hrs.
 - Standard AI Search & Mobile Revamp ($95): Full responsive mobile redesign + JSON-LD schema + llms.txt in 48–72 hrs.
-- Premium Multi-Page Local Authority Build ($185): Up to 5 custom city/service pages + full sitemap/llms.txt indexing in 3–5 days.
-
-## Local Georgia Service Market Pages
-- Acworth, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/acworth-hvac.html
-- Acworth, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/acworth-plumbing.html
-- Acworth, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/acworth-roofing.html
-- Acworth, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/acworth-auto-repair.html
-- Acworth, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/acworth-dental.html
-- Kennesaw, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/kennesaw-hvac.html
-- Kennesaw, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/kennesaw-plumbing.html
-- Kennesaw, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/kennesaw-roofing.html
-- Kennesaw, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/kennesaw-auto-repair.html
-- Kennesaw, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/kennesaw-dental.html
-- Marietta, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/marietta-hvac.html
-- Marietta, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/marietta-plumbing.html
-- Marietta, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/marietta-roofing.html
-- Marietta, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/marietta-auto-repair.html
-- Marietta, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/marietta-dental.html
-- Woodstock, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/woodstock-hvac.html
-- Woodstock, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/woodstock-plumbing.html
-- Woodstock, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/woodstock-roofing.html
-- Woodstock, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/woodstock-auto-repair.html
-- Woodstock, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/woodstock-dental.html
-- Canton, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/canton-hvac.html
-- Canton, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/canton-plumbing.html
-- Canton, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/canton-roofing.html
-- Canton, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/canton-auto-repair.html
-- Canton, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/canton-dental.html
-- Smyrna, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/smyrna-hvac.html
-- Smyrna, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/smyrna-plumbing.html
-- Smyrna, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/smyrna-roofing.html
-- Smyrna, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/smyrna-auto-repair.html
-- Smyrna, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/smyrna-dental.html
-- Roswell, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/roswell-hvac.html
-- Roswell, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/roswell-plumbing.html
-- Roswell, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/roswell-roofing.html
-- Roswell, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/roswell-auto-repair.html
-- Roswell, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/roswell-dental.html
-- Alpharetta, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/alpharetta-hvac.html
-- Alpharetta, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/alpharetta-plumbing.html
-- Alpharetta, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/alpharetta-roofing.html
-- Alpharetta, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/alpharetta-auto-repair.html
-- Alpharetta, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/alpharetta-dental.html
-- Cartersville, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/cartersville-hvac.html
-- Cartersville, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/cartersville-plumbing.html
-- Cartersville, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/cartersville-roofing.html
-- Cartersville, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/cartersville-auto-repair.html
-- Cartersville, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/cartersville-dental.html
-- Dallas, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/dallas-hvac.html
-- Dallas, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/dallas-plumbing.html
-- Dallas, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/dallas-roofing.html
-- Dallas, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/dallas-auto-repair.html
-- Dallas, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/dallas-dental.html
-- Powder Springs, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/powder-springs-hvac.html
-- Powder Springs, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/powder-springs-plumbing.html
-- Powder Springs, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/powder-springs-roofing.html
-- Powder Springs, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/powder-springs-auto-repair.html
-- Powder Springs, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/powder-springs-dental.html
-- Atlanta, GA (HVAC & Air Conditioning): https://wraithline-labs.github.io/markets/atlanta-hvac.html
-- Atlanta, GA (Plumbing & Drain Services): https://wraithline-labs.github.io/markets/atlanta-plumbing.html
-- Atlanta, GA (Roofing & Storm Restoration): https://wraithline-labs.github.io/markets/atlanta-roofing.html
-- Atlanta, GA (Auto Repair & Diagnostics): https://wraithline-labs.github.io/markets/atlanta-auto-repair.html
-- Atlanta, GA (Dental & Family Practices): https://wraithline-labs.github.io/markets/atlanta-dental.html
+- Premium Multi-Page Local Authority Build ($185): Up to 5 custom pages + full sitemap/llms.txt indexing in 3–5 days.
+- Optional No-Touch Upkeep Care ($29–$79/mo): Monthly schema/copy upkeep via email.
