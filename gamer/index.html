@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gamer &amp; Streamer Studio | Wraithline Labs ($9–$29 Offline HTML5 Tools)</title>
+  <meta name="description" content="100% offline HTML5 OBS browser-source widgets, streamer run-of-show planners, and gamer loadout calculators. One-time $9–$29 pricing, zero subscriptions." />
+  <link rel="canonical" href="https://wraithline-labs.github.io/gamer/" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Wraithline Gamer & Streamer Studio", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web, Windows, macOS, OBS Studio", "url": "https://wraithline-labs.github.io/gamer/", "offers": {"@type": "AggregateOffer", "lowPrice": "9", "highPrice": "29", "priceCurrency": "USD", "url": "https://strumcraft4.gumroad.com"}, "description": "Offline HTML5 OBS browser-source widgets, streamer planners, and gamer loadout calculators with zero monthly subscriptions."}</script>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-alt: #182234;
+      --border: #25324a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px; padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; color: var(--text); }
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .hero { padding: 36px 0 28px; }
+    .hero h1 { font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.2; margin: 12px 0; }
+    .hero p { color: var(--muted); max-width: 740px; font-size: 1.05rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border-radius: 8px;
+      font-weight: 700; font-size: 0.95rem; border: 1px solid var(--border);
+    }
+    .btn-primary { background: var(--accent-strong); color: #041019; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent); text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .btn-secondary:hover { background: var(--surface-alt); text-decoration: none; }
+    h2 { font-size: 1.4rem; margin: 38px 0 14px; }
+    .grid {
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card h3 { margin: 8px 0 6px; font-size: 1.12rem; }
+    .price { font-size: 1.5rem; font-weight: 800; color: var(--success); margin: 4px 0 10px; }
+    .card p, .card li { color: var(--muted); font-size: 0.94rem; }
+    .card ul { padding-left: 18px; margin: 10px 0 18px; }
+    .market-grid {
+      display: grid; gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    }
+    .market-link {
+      display: block; padding: 12px 14px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-size: 0.92rem; font-weight: 600;
+    }
+    .market-link:hover { border-color: var(--accent); text-decoration: none; }
+    footer {
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem;
+    }
+    </style>
+</head>
+<body>
+<!-- CHRONOS_QUICKSTART_BANNER -->
+<div id="chronosQuickstartBanner" style="background:#0f172a;color:#f8fafc;border-bottom:1px solid #334155;padding:10px 16px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+  <div>
+    <strong style="color:#38bdf8;">Quick Start:</strong> Bookmark or save this offline web app locally. All progress saves automatically in your browser storage with zero cloud account required.
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <a href="https://wraithline-labs.github.io/" style="color:#38bdf8;text-decoration:none;font-weight:600;">More Wraithline Tools</a>
+    <span style="color:#475569;">|</span>
+    <a href="mailto:chronoswebstudio@gmail.com" style="color:#94a3b8;text-decoration:none;">Async Support</a>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">WRAITHLINE // GAMER &amp; STREAMER STUDIO</div>
+      <span class="badge">100% Offline HTML5 • Zero Subscriptions</span>
+    </header>
+    <section class="hero">
+      <span class="badge">OBS Studio • Twitch • Kick • YouTube Gaming</span>
+      <h1>Offline Browser-Source Widgets &amp; Utilities for Gamers &amp; Streamers</h1>
+      <p>Replace bloated $29–$49/mo stream SaaS subscriptions with single-file HTML5 tools you own forever. Instant local browser storage, zero cloud lag, and verified working code.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://strumcraft4.gumroad.com" target="_blank" rel="noopener">Explore Storefront ($9–$29)</a>
+        <a class="btn btn-secondary" href="../index.html">Main Wraithline Hub</a>
+        <a class="btn btn-secondary" href="https://wraithline-labs.printify.me" target="_blank" rel="noopener">Studio Merch</a>
+      </div>
+    </section>
+
+    <h2>3 Core Gamer &amp; Streamer Product Tracks</h2>
+    <div class="grid">
+            <article class="card">
+              <div>
+                <span class="badge">Tier 1 • Local File OBS Ready</span>
+                <h3>OBS Browser-Source Widgets</h3>
+                <div class="price">$9 <span style="font-size:0.85rem;color:var(--muted);font-weight:500;">one-time</span></div>
+                <p>Zero-latency dark-mode and chroma-key HTML5 stream overlays, sub/follower goal bars, and session timers that run locally in OBS Studio.</p>
+                <ul><li>100% offline local HTML5 file — zero cloud lag or third-party outages</li><li>One-tap transparent / chroma-key toggle &amp; keyboard hotkeys</li><li>Automatic browser localStorage persistence across streams</li></ul>
+              </div>
+              <div class="cta-row" style="margin-top:8px;">
+                <a class="btn btn-primary" href="https://strumcraft4.gumroad.com" target="_blank" rel="noopener">Browse Track</a>
+                <a class="btn btn-secondary" href="tracks/obs-browser-widgets.html">Details</a>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div>
+                <span class="badge">Tier 2 • Multi-Platform Workflow</span>
+                <h3>Streamer &amp; Creator Planners</h3>
+                <div class="price">$19 <span style="font-size:0.85rem;color:var(--muted);font-weight:500;">one-time</span></div>
+                <p>Run-of-show segment timers, pre-stream checklists, YouTube Shorts/TikTok clip loggers, and sponsorship/RPM calculators.</p>
+                <ul><li>Replaces $29–$49/mo recurring creator SaaS subscriptions</li><li>Instant CSV and JSON session backup &amp; preset sharing</li><li>Built for Twitch, Kick, YouTube Gaming, and TikTok Live</li></ul>
+              </div>
+              <div class="cta-row" style="margin-top:8px;">
+                <a class="btn btn-primary" href="https://strumcraft4.gumroad.com" target="_blank" rel="noopener">Browse Track</a>
+                <a class="btn btn-secondary" href="tracks/streamer-creator-planners.html">Details</a>
+              </div>
+            </article>
+            
+            <article class="card">
+              <div>
+                <span class="badge">Tier 3 • Competitive Theorycraft</span>
+                <h3>Gamer Loadout &amp; Build Labs</h3>
+                <div class="price">$29 <span style="font-size:0.85rem;color:var(--muted);font-weight:500;">one-time</span></div>
+                <p>Interactive FPS eDPI/sensitivity converters, weapon loadout comparators, and frame-data/DPS calculators with shareable JSON presets.</p>
+                <ul><li>Instant cross-game sensitivity &amp; FOV conversion engine</li><li>Side-by-side loadout comparison with custom preset saving</li><li>Zero accounts, zero telemetry, 100% owned offline toolkit</li></ul>
+              </div>
+              <div class="cta-row" style="margin-top:8px;">
+                <a class="btn btn-primary" href="https://strumcraft4.gumroad.com" target="_blank" rel="noopener">Browse Track</a>
+                <a class="btn btn-secondary" href="tracks/gamer-loadout-labs.html">Details</a>
+              </div>
+            </article>
+            </div>
+
+    
+        <h2>Latest Gamer &amp; Streamer Studio Releases</h2>
+        <div class="grid">
+                <article class="card">
+                  <div>
+                    <span class="badge">$9</span>
+                    <h3>GoalPulse Overlay – Live Sub/Follower Tracker &amp; Timer</h3>
+                    <p>A lightweight, offline HTML5/CSS/JS widget for OBS that displays real‑time sub/follower goals, stream timers, and sessio</p>
+                  </div>
+                  <a class="btn btn-secondary" href="https://strumcraft4.gumroad.com/l/yfuxsp" target="_blank" rel="noopener">View on Gumroad</a>
+                </article>
+                
+                <article class="card">
+                  <div>
+                    <span class="badge">$19</span>
+                    <h3>Pre‑Stream Planner Pro</h3>
+                    <p>Offline HTML5 tool for checklist, segment timing, clip logging, and sponsorship revenue estimates.</p>
+                  </div>
+                  <a class="btn btn-secondary" href="https://strumcraft4.gumroad.com/l/ycqfxu" target="_blank" rel="noopener">View on Gumroad</a>
+                </article>
+                </div>
+        
+
+    <h2>Creator &amp; Platform Setup Guides</h2>
+    <div class="market-grid"><a class="market-link" href="tracks/twitch-obs-browser-widgets.html">Twitch Streamers — OBS Browser-Source Widgets</a><a class="market-link" href="tracks/twitch-streamer-creator-planners.html">Twitch Streamers — Streamer &amp; Creator Planners</a><a class="market-link" href="tracks/twitch-gamer-loadout-labs.html">Twitch Streamers — Gamer Loadout &amp; Build Labs</a><a class="market-link" href="tracks/youtube-gaming-obs-browser-widgets.html">YouTube Gaming &amp; Shorts — OBS Browser-Source Widgets</a><a class="market-link" href="tracks/youtube-gaming-streamer-creator-planners.html">YouTube Gaming &amp; Shorts — Streamer &amp; Creator Planners</a><a class="market-link" href="tracks/youtube-gaming-gamer-loadout-labs.html">YouTube Gaming &amp; Shorts — Gamer Loadout &amp; Build Labs</a><a class="market-link" href="tracks/kick-obs-browser-widgets.html">Kick Creators — OBS Browser-Source Widgets</a><a class="market-link" href="tracks/kick-streamer-creator-planners.html">Kick Creators — Streamer &amp; Creator Planners</a><a class="market-link" href="tracks/kick-gamer-loadout-labs.html">Kick Creators — Gamer Loadout &amp; Build Labs</a><a class="market-link" href="tracks/fps-competitive-obs-browser-widgets.html">Competitive FPS &amp; Esports — OBS Browser-Source Widgets</a><a class="market-link" href="tracks/fps-competitive-streamer-creator-planners.html">Competitive FPS &amp; Esports — Streamer &amp; Creator Planners</a><a class="market-link" href="tracks/fps-competitive-gamer-loadout-labs.html">Competitive FPS &amp; Esports — Gamer Loadout &amp; Build Labs</a></div>
+
+    <footer>
+      Wraithline Gamer &amp; Streamer Studio • 100% Async Operations • <a href="../index.html">Main Hub</a> • Support: <a href="mailto:chronoswebstudio@gmail.com">chronoswebstudio@gmail.com</a> • <a href="llms.txt">llms.txt</a> • <a href="sitemap.xml">sitemap.xml</a>
+    </footer>
+  </div>
+</body>
+</html>

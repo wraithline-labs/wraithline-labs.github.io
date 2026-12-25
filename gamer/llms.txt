@@ -1,0 +1,15 @@
+# Wraithline Gamer & Streamer Studio
+
+> Dedicated Gamer & Streamer category for offline HTML5 OBS browser-source widgets, streamer planners, and gamer loadout tools ($9–$29 one-time).
+
+## Core Links
+- Gamer & Streamer Studio Hub: https://wraithline-labs.github.io/gamer/
+- Main Wraithline Hub: https://wraithline-labs.github.io/
+- Gumroad Storefront: https://strumcraft4.gumroad.com
+- Printify Studio Merch: https://wraithline-labs.printify.me
+- Async Email Support: chronoswebstudio@gmail.com
+
+## 3 Gamer & Streamer Product Tracks
+- OBS Browser-Source Widgets ($9): Zero-latency dark-mode and chroma-key HTML5 stream overlays, sub/follower goal bars, and session timers that run locally in OBS Studio. (https://wraithline-labs.github.io/gamer/tracks/obs-browser-widgets.html)
+- Streamer & Creator Planners ($19): Run-of-show segment timers, pre-stream checklists, YouTube Shorts/TikTok clip loggers, and sponsorship/RPM calculators. (https://wraithline-labs.github.io/gamer/tracks/streamer-creator-planners.html)
+- Gamer Loadout & Build Labs ($29): Interactive FPS eDPI/sensitivity converters, weapon loadout comparators, and frame-data/DPS calculators with shareable JSON presets. (https://wraithline-labs.github.io/gamer/tracks/gamer-loadout-labs.html)
